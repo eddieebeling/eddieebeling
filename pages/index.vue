@@ -57,7 +57,7 @@
       </div>
     </section>
 
-    <footer class="site-footer shell"><span>&copy; {{ content.footer.copyrightStartYear }}-{{ currentYear }} {{ content.footer.author }}</span><a class="site-footer__link" href="#top">{{ content.footer.backToTop }} {{ content.ui.upArrowIcon }}</a><span>{{ content.footer.siteName }}</span></footer>
+    <footer class="site-footer shell"><span>&copy; {{ content.footer.copyrightStartYear }}-{{ currentYear }} {{ content.footer.author }}</span><a class="site-footer__link" href="#top">{{ content.footer.backToTop }} {{ content.ui.upArrowIcon }}</a><a class="site-footer__link" :href="`mailto:${content.footer.email}`">{{ content.footer.email }}</a></footer>
   </main>
 </template>
 
