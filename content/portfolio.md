@@ -172,6 +172,7 @@ footer:
   copyrightStartYear: 2010
   author: "Eddie Ebeling"
   siteName: "eddieebeling.com"
+  email: "web@eddieebeling.com"
   backToTop: "Back to top"
 thankYou:
   title: "Thanks — Eddie Ebeling"
