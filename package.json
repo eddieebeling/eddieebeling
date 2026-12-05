@@ -13,16 +13,16 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "@nuxt/content": "^3.15.2",
-    "@pinia/nuxt": "^1.0.2",
+    "@nuxt/content": "^3.17.0",
+    "@pinia/nuxt": "^1.0.3",
     "better-sqlite3": "^12.11.1",
     "nuxt": "^3.19.0",
-    "pinia": "^4.0.3",
-    "vue": "^3.5.0"
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47"
   },
   "type": "module",
   "devDependencies": {
-    "sass": "^1.102.0",
-    "style-dictionary": "^5.5.1"
+    "sass": "^1.108.2",
+    "style-dictionary": "^5.8.0"
   }
 }
