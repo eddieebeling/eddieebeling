@@ -1,7 +1,13 @@
 export default defineNuxtConfig({
   compatibilityDate: "2026-08-11",
   devtools: { enabled: false },
-  modules: ["@pinia/nuxt", "@nuxt/content"],
+  experimental: {
+    appManifest: false,
+  },
+  storybook: {
+    port: 6007,
+  },
+  modules: ["@pinia/nuxt", "@nuxt/content", "@nuxtjs/storybook"],
   css: ["~/assets/css/main.scss"],
   nitro: {
     prerender: {

@@ -14,7 +14,7 @@ The site presents Eddie’s experience, preferred technologies, design-system wo
 
 ## Run locally
 
-This project requires Node.js 22 or newer.
+This project requires Node.js 22.22 or newer.
 
 ```bash
 npm install
@@ -22,6 +22,22 @@ npm run dev
 ```
 
 The development site is available at `http://localhost:3000` by default.
+
+## Storybook
+
+Storybook is integrated with Nuxt and runs on its own development port. Start it with:
+
+```bash
+npm run storybook
+```
+
+Open `http://localhost:6007/`. The Storybook toolbar includes the site's Light and Dark themes, using the same design tokens and global SCSS as the portfolio. Component stories live alongside components, such as [`components/SiteHeader.stories.js`](./components/SiteHeader.stories.js).
+
+The production build also publishes Storybook at `/storybook/`:
+
+```bash
+npm run build-storybook
+```
 
 ## Manage site content
 
@@ -35,7 +51,7 @@ Generate the static site locally:
 npm run generate
 ```
 
-This command builds the light and dark theme tokens, generates the Nuxt static output, and copies the result to `dist`.
+This command builds the light and dark theme tokens, generates the Nuxt static output, copies the result to `dist`, and publishes the static Storybook build to `dist/storybook`.
 
 To preview the generated production output:
 

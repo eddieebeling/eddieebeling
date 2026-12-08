@@ -11,6 +11,7 @@ The site showcases Eddie's experience, preferred technologies, and professional 
 - Nuxt 3 with Vue 3.
 - Nuxt Content for Markdown-based site content.
 - Pinia for the runtime content store and theme state.
+- Storybook for isolated Vue component development and Light/Dark theme previews.
 - Use JavaScript and Vue SFCs. Do not introduce TypeScript.
 - In Vue SFCs, keep the `<template>` block before the `<script setup>` block.
 - Page routes live in `pages/`.
@@ -81,6 +82,14 @@ Start local development on another port:
 npm run dev -- --port 3001
 ```
 
+Start Storybook through the Nuxt development server:
+
+```bash
+npm run storybook
+```
+
+Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
+
 Generate the static production site:
 
 ```bash
@@ -89,7 +98,7 @@ npm run generate
 
 The generate command builds the Style Dictionary tokens, runs `nuxt generate`, and copies the result to `dist`.
 
-Nuxt Content uses `better-sqlite3` during generation. The internal `.data/` cache and Nuxt Content SQL dump are generated artifacts and must not be committed or published.
+Nuxt Content uses `better-sqlite3` during generation. The internal `.data/` cache and Nuxt Content SQL dump are generated artifacts and must not be committed or published. Storybook currently requires Node.js 22.22 or newer through its dependency tree.
 
 Preview the generated site:
 

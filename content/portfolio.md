@@ -91,6 +91,7 @@ technologies:
     - "Nuxt"
     - "Pinia"
     - "Vite"
+    - "Storybook"
     - "Netlify"
     - "Style Dictionary"
     - "Codex"

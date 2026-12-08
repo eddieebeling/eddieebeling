@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.22.0"
   },
   "scripts": {
     "tokens": "node build.js",
     "dev": "npm run tokens && nuxt dev --no-fork",
+    "storybook": "npm run tokens && nuxt dev --no-fork",
+    "build-storybook": "npm run tokens && storybook build --output-dir dist/storybook",
     "build": "npm run tokens && nuxt build",
-    "generate": "npm run tokens && nuxt generate && node scripts/copy-static-to-dist.mjs",
+    "generate": "npm run tokens && nuxt generate && node scripts/copy-static-to-dist.mjs && npm run build-storybook",
     "preview": "nuxt preview"
   },
   "dependencies": {
@@ -22,7 +24,9 @@
   },
   "type": "module",
   "devDependencies": {
+    "@nuxtjs/storybook": "^10.0.4",
     "sass": "^1.108.2",
+    "storybook": "^10.6.10",
     "style-dictionary": "^5.8.0"
   }
 }
