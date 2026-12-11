@@ -23,13 +23,13 @@ section[id]:not(#top) { scroll-margin-top: size(4); }
 
   &__wordmark { display: flex; align-items: center; gap: size(1.5); font-size: var(--ee-theme-font-size-brand); letter-spacing: .18em; font-weight: 700; }
   &__mark { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--ee-theme-accent-emphasis); border-radius: 50%; color: var(--ee-theme-accent-emphasis); font-family: var(--ee-theme-font-display); font-size: var(--ee-theme-font-size-brand); letter-spacing: -.08em; }
-  &__links { display: flex; gap: size(4.25); margin-left: auto; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-navigation); }
+  &__links { display: flex; gap: size(4.25); margin-left: auto; }
   &__actions { display: flex; align-items: center; margin-left: size(4); }
   &__theme-toggle { display: inline-flex; align-items: center; gap: size(1); padding: size(.75) size(1.25); border: 1px solid var(--ee-theme-border-subtle); background: transparent; color: var(--ee-theme-text-secondary); font: inherit; font-size: var(--ee-theme-font-size-navigation); cursor: pointer; }
   &__theme-icon { font-size: var(--ee-theme-font-size-symbol); line-height: 0; }
 
-  &__links a, &__theme-toggle { transition: color .2s ease, border-color .2s ease; }
-  &__links a:hover, &__theme-toggle:hover, &__theme-toggle:focus-visible { color: var(--ee-theme-contrast); }
+  &__theme-toggle { transition: color .2s ease, border-color .2s ease; }
+  &__theme-toggle:hover, &__theme-toggle:focus-visible { color: var(--ee-theme-contrast); }
   &__theme-toggle:hover, &__theme-toggle:focus-visible { border-color: var(--ee-theme-contrast); outline: none; }
 
   @media (max-width: 800px) {
@@ -233,7 +233,7 @@ h2 span { color: var(--ee-theme-contrast); font-family: var(--ee-theme-font-disp
   select.contact-form__control { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ee-theme-accent-emphasis) 50%), linear-gradient(135deg, var(--ee-theme-accent-emphasis) 50%, transparent 50%); background-position: calc(100% - 8px) 13px, calc(100% - 3px) 13px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
   select.contact-form__control option { background: var(--ee-theme-surface-raised); color: var(--ee-theme-text-primary); }
   textarea.contact-form__control { resize: vertical; min-height: 88px; }
-  &__submit { align-self: flex-start; border: 0; cursor: pointer; }
+  &__submit { align-self: flex-start; }
   &__note { margin: size(-.875) size(0) size(0); color: var(--ee-theme-text-note); font-size: var(--ee-theme-font-size-label); line-height: 1.5; }
 
   @media (max-width: 800px) {
