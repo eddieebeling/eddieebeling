@@ -8,7 +8,7 @@ const technologies = [
   "Style Dictionary",
   "Codex",
   "Figma",
-  "Claude Design",
+  "Claude",
 ];
 
 const technologyGridTemplate = `
