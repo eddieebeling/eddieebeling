@@ -10,6 +10,8 @@
     "dev": "npm run tokens && nuxt dev --no-fork",
     "storybook": "npm run tokens && nuxt dev --no-fork",
     "build-storybook": "npm run tokens && storybook build --output-dir dist/storybook",
+    "test-storybook": "test-storybook",
+    "test-storybook:ci": "concurrently -k -s first -n SB,TEST \"http-server dist/storybook --port 6006 --silent\" \"wait-on tcp:127.0.0.1:6006 && test-storybook --url http://127.0.0.1:6006\"",
     "build": "npm run tokens && nuxt build",
     "generate": "npm run tokens && nuxt generate && node scripts/copy-static-to-dist.mjs && npm run build-storybook",
     "preview": "nuxt preview"
@@ -25,8 +27,14 @@
   "type": "module",
   "devDependencies": {
     "@nuxtjs/storybook": "^10.0.4",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/test-runner": "^0.26.1",
+    "axe-playwright": "^2.2.2",
+    "concurrently": "^10.1.0",
+    "http-server": "^14.1.1",
     "sass": "^1.108.2",
     "storybook": "^10.6.10",
-    "style-dictionary": "^5.8.0"
+    "style-dictionary": "^5.8.0",
+    "wait-on": "^9.5.1"
   }
 }

@@ -39,6 +39,15 @@ The production build also publishes Storybook at `/storybook/`:
 npm run build-storybook
 ```
 
+Every story is also a test. After building Storybook, run its interaction tests (`play` functions) and an axe accessibility check on each story:
+
+```bash
+npx playwright install chromium   # first run only
+npm run test-storybook:ci
+```
+
+The same checks run in GitHub Actions (`.github/workflows/ci.yml`) on every pull request.
+
 ## Manage site content
 
 Editable portfolio copy lives in [`content/portfolio.md`](./content/portfolio.md). Nuxt Content loads that Markdown document during the build and hydrates the Pinia content store for the site. Update the Markdown file and run `npm run generate` to verify the static output locally; Netlify uses the same command when deploying.

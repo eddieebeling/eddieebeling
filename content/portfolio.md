@@ -13,7 +13,6 @@ ui:
 brand:
   name: "EDDIE EBELING"
   mark: "EE"
-  homeLabel: "Eddie Ebeling home"
 navigation:
   ariaLabel: "Primary navigation"
   links:

@@ -1,5 +1,6 @@
 export default {
   stories: ["../components/**/*.stories.js"],
+  addons: ["@storybook/addon-a11y"],
   staticDirs: ["../public"],
   framework: {
     name: "@storybook-vue/nuxt",

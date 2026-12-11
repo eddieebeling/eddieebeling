@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from "storybook/test";
 import SiteHeader from "./SiteHeader.vue";
 import { useSiteContentStore } from "~/stores/siteContent";
 
@@ -5,7 +6,6 @@ const storyContent = {
   brand: {
     name: "EDDIE EBELING",
     mark: "EE",
-    homeLabel: "Eddie Ebeling home",
   },
   navigation: {
     ariaLabel: "Primary navigation",
@@ -36,13 +36,35 @@ export default {
   },
 };
 
-export const Default = {
-  render: () => ({
-    components: { SiteHeader },
-    setup() {
-      const siteContent = useSiteContentStore();
-      siteContent.setContent(storyContent);
-    },
-    template: "<SiteHeader />",
-  }),
+const render = () => ({
+  components: { SiteHeader },
+  setup() {
+    const siteContent = useSiteContentStore();
+    siteContent.setContent(storyContent);
+  },
+  template: "<SiteHeader />",
+});
+
+export const Default = { render };
+
+export const ThemeToggle = {
+  render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = document.documentElement;
+    const toggle = canvas.getByRole("button", { name: "Switch to light mode" });
+
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(root).not.toHaveAttribute("data-theme");
+
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(toggle).toHaveAccessibleName("Switch to dark mode");
+    await expect(root).toHaveAttribute("data-theme", "light");
+
+    // Switch back so the saved theme doesn't leak into other stories.
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(root).not.toHaveAttribute("data-theme");
+  },
 };
