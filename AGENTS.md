@@ -108,6 +108,18 @@ Preview the generated site:
 npm run preview
 ```
 
+Run the Storybook interaction and accessibility tests against the built Storybook in `dist/storybook` (run `npm run build-storybook` or `npm run generate` first; the first run also needs `npx playwright install chromium`):
+
+```bash
+npm run test-storybook:ci
+```
+
+Each story's `play` function runs as an interaction test, and axe checks every story through `.storybook/test-runner.js`. A story can turn off a specific axe rule with `parameters.a11y.config.rules`. Only do that with a comment naming the GitHub issue that will remove the exception. The Storybook a11y addon shows the same results in the Accessibility panel.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `master`: `npm ci`, `git diff --check`, `npm run generate`, then `npm run test-storybook:ci`. Its "Build and test" check and the Netlify deploy preview are both required by the "Protect master" ruleset, so changes reach `master` only through a pull request that passes them.
+
 ## Netlify
 
 Netlify settings are defined in `netlify.toml`:
@@ -124,7 +136,10 @@ For changes to site code, styles, tokens, content, or build configuration:
 
 1. Run `git diff --check`.
 2. Run `npm run generate`.
-3. Inspect the resulting diff and confirm that generated token files are consistent with the token source changes.
+3. Run `npm run test-storybook:ci` and fix any failing interaction or accessibility test.
+4. Inspect the resulting diff and confirm that generated token files are consistent with the token source changes.
+
+When you add or change interactive behavior in a component, add or update a `play` function in its story that asserts the behavior (for example the disabled `Button` and the Site Header theme toggle stories).
 
 For content changes, confirm the updated copy appears in the generated static HTML and that no `.data/` or internal Nuxt Content files are included in the public output.
 

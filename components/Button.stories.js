@@ -1,3 +1,4 @@
+import { expect, fn, userEvent, within } from "storybook/test";
 import Button from "./Button.vue";
 import TextLink from "./TextLink.vue";
 
@@ -45,6 +46,14 @@ export const Disabled = {
     label: "Disabled",
     icon: "",
     disabled: true,
+    onClick: fn(),
+  },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Disabled" });
+
+    await expect(button).toBeDisabled();
+    await userEvent.click(button, { pointerEventsCheck: 0 });
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 

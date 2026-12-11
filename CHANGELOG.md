@@ -5,15 +5,18 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 ## Unreleased
 
 ### Added
-- `CHANGELOG.md`.
-- `ds-inspection/`: the first design system inspection (2026-12-11, 50/100), with the system profile (`GARAGE.md`), the report and the work order. The findings are tracked as issues #2–#10.
+- CI: a GitHub Actions workflow runs the build, `git diff --check`, and Storybook interaction and axe accessibility tests on every pull request (#2).
+- Storybook a11y addon, so the Accessibility panel shows axe results for each story (#2).
+- Interaction tests: a disabled `Button` can't be clicked, and the Site Header theme toggle switches `aria-pressed` and `data-theme` (#2).
 
-### Changed
-- "Claude Design" is now "Claude" in the technologies list (`content/portfolio.md` and the Technology Grid story).
+### Fixed
+- The header wordmark link's accessible name now matches its visible text (WCAG 2.5.3, Label in Name). The decorative "EE" mark is hidden from screen readers, and the unused `brand.homeLabel` content was removed (#2).
 
 ## 2026-12-11
 
 ### Added
+- `CHANGELOG.md` (#12).
+- `ds-inspection/`: the first design system inspection (2026-12-11, 50/100), with the system profile (`GARAGE.md`), the report and the work order. The findings are tracked as issues #2–#10 (#12).
 - `NavLink` component with its own story, used for the primary navigation in `SiteHeader` (#11).
 
 ### Fixed
@@ -21,6 +24,7 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - Storybook serves `public/` through `staticDirs`, so the portrait loads in stories (#11).
 
 ### Changed
+- "Claude Design" is now "Claude" in the technologies list (#12).
 - `master` is protected by the "Protect master" ruleset. Changes need a pull request and a passing Netlify deploy preview, and force-pushes and deletion are blocked (#10).
 
 ## 2026-12-10
