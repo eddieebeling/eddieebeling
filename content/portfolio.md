@@ -96,7 +96,7 @@ technologies:
     - "Style Dictionary"
     - "Codex"
     - "Figma"
-    - "Claude Design"
+    - "Claude"
 experience:
   heading:
     lead: "A career turning ideas into"
