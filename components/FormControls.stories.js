@@ -1,3 +1,5 @@
+import Button from "./Button.vue";
+
 const formControlsTemplate = `
   <form class="contact-form" style="width: min(100%, 42rem);" @submit.prevent>
     <div class="contact-form__grid">
@@ -27,10 +29,7 @@ const formControlsTemplate = `
       <textarea class="contact-form__control" rows="4" placeholder="Tell me about your project"></textarea>
     </label>
 
-    <button class="button button--primary contact-form__submit" type="submit">
-      Send message
-      <span class="button__icon" aria-hidden="true">↗</span>
-    </button>
+    <Button class="contact-form__submit" type="submit" icon="↗">Send message</Button>
 
     <p class="contact-form__note">This is a visual reference story; submissions are disabled.</p>
   </form>
@@ -65,12 +64,14 @@ export default {
 
 export const Default = {
   render: () => ({
+    components: { Button },
     template: formControlsTemplate,
   }),
 };
 
 export const States = {
   render: () => ({
+    components: { Button },
     template: formStatesTemplate,
   }),
 };

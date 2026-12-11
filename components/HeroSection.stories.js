@@ -1,3 +1,6 @@
+import Button from "./Button.vue";
+import TextLink from "./TextLink.vue";
+
 const heroTemplate = `
   <section class="hero shell">
     <div class="hero__copy">
@@ -10,14 +13,8 @@ const heroTemplate = `
         I'm Eddie — a Creative Technologist and Front End Developer specializing in cross-platform and multi-device web development using HTML, CSS, and JavaScript.
       </p>
       <div class="hero__actions">
-        <a class="button button--primary" href="#experience">
-          See my experience
-          <span class="button__icon" aria-hidden="true">↓</span>
-        </a>
-        <a class="text-link" href="https://github.com/eddieebeling" target="_blank" rel="noreferrer">
-          View GitHub
-          <span class="text-link__icon" aria-hidden="true">↗</span>
-        </a>
+        <Button href="#experience" icon="↓">See my experience</Button>
+        <TextLink href="https://github.com/eddieebeling" icon="↗" external>View GitHub</TextLink>
       </div>
       <div class="hero__note">
         <span class="hero__line" />
@@ -49,6 +46,7 @@ export default {
 
 export const Default = {
   render: () => ({
+    components: { Button, TextLink },
     template: heroTemplate,
   }),
 };

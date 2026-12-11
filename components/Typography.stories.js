@@ -1,3 +1,5 @@
+import TextLink from "./TextLink.vue";
+
 const typographyShowcase = `
   <div style="display: grid; gap: 3rem; width: min(100%, 64rem);">
     <div>
@@ -26,10 +28,7 @@ const typographyShowcase = `
       <p style="margin: 0; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: 1.55;">
         Metadata · Scottsdale, AZ · 2026
       </p>
-      <a class="text-link" href="#typography">
-        Read more
-        <span class="text-link__icon" aria-hidden="true">↗</span>
-      </a>
+      <TextLink href="#typography" icon="↗">Read more</TextLink>
     </div>
   </div>
 `;
@@ -43,6 +42,7 @@ export default {
 
 export const Showcase = {
   render: () => ({
+    components: { TextLink },
     template: typographyShowcase,
   }),
 };

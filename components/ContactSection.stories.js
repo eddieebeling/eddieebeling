@@ -1,3 +1,5 @@
+import Button from "./Button.vue";
+
 const contactTemplate = `
   <section class="contact shell">
     <div class="contact__glow" />
@@ -34,7 +36,7 @@ const contactTemplate = `
             <span class="contact-form__label-text">Message</span>
             <textarea class="contact-form__control" rows="4" placeholder="A few words to get us started..."></textarea>
           </label>
-          <button class="button button--primary contact-form__submit" type="submit">Send message <span class="button__icon" aria-hidden="true">↗</span></button>
+          <Button class="contact-form__submit" type="submit" icon="↗">Send message</Button>
           <p class="contact-form__note">This is a visual reference story; submissions are disabled.</p>
         </form>
         <div class="contact__aside">
@@ -57,6 +59,7 @@ export default {
 
 export const Default = {
   render: () => ({
+    components: { Button },
     template: contactTemplate,
   }),
 };

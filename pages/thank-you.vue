@@ -5,7 +5,7 @@
       <p class="eyebrow"><span class="eyebrow__dot" /> {{ content.thankYou.eyebrow }}</p>
       <h1>{{ content.thankYou.heading.lead }} <em>{{ content.thankYou.heading.emphasis }}</em></h1>
       <p>{{ content.thankYou.message }}</p>
-      <a class="button button--primary" href="/">{{ content.thankYou.back }} <span class="button__icon" aria-hidden="true">{{ content.ui.externalLinkIcon }}</span></a>
+      <Button href="/" :icon="content.ui.externalLinkIcon">{{ content.thankYou.back }}</Button>
     </section>
   </main>
 </template>

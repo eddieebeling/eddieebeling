@@ -13,9 +13,9 @@ The site showcases Eddie's experience, preferred technologies, and professional 
 - Pinia for the runtime content store and theme state.
 - Storybook for isolated Vue component development and Light/Dark theme previews.
 - Use JavaScript and Vue SFCs. Do not introduce TypeScript.
-- In Vue SFCs, keep the `<template>` block before the `<script setup>` block.
+- In Vue SFCs, keep the `<template>` block before the `<script setup>` block, followed by an optional `<style lang="scss">` block.
 - Page routes live in `pages/`.
-- Global styling lives in `assets/css/main.scss`.
+- Global styling (base elements, layout utilities, and page sections) lives in `assets/css/main.scss`. Reusable UI components such as `components/Button.vue` and `components/TextLink.vue` own their styles in their SFC.
 - Static assets live in `public/`.
 - Nuxt configuration lives in `nuxt.config.js`.
 - The site is statically generated for Netlify.
@@ -32,11 +32,13 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 ## Styling conventions
 
 - Prefer BEM class names for component styles: use blocks such as `hero`, `contact`, and `site-header`, elements such as `hero__copy`, and modifiers such as `button--primary`.
-- Nest related block, element, modifier, and responsive selectors in SCSS when it improves organization. Keep genuinely shared utilities such as `shell`, `button`, `text-link`, and `sr-only` generic.
+- Nest related block, element, modifier, and responsive selectors in SCSS when it improves organization. Keep genuinely shared layout utilities such as `shell` and `sr-only` generic in `main.scss`.
+- Build reusable UI elements as Vue components that keep their BEM styles in an unscoped `<style lang="scss">` block, for example `Button.vue` (`button`, `button--primary`, `button__icon`) and `TextLink.vue` (`text-link`, `text-link__icon`). Use these components instead of repeating their markup in pages or stories. Leave context-specific overrides, such as spacing for a link inside a section, with that section's styles in `main.scss`.
+- Component styles load only where the component is rendered, so stories must import and register components such as `Button` and `TextLink` rather than using raw class markup.
 - Use semantic CSS custom properties prefixed with `--ee-theme-`.
 - Keep theme values in `tokens/dark.json` and `tokens/light.json`.
 - Use semantic token names such as `primary`, `secondary`, `contrast`, `surface`, `border`, `accent`, and `text`; do not name tokens after literal colors.
-- Use the SCSS `size($value)` helper in `main.scss` for padding, margin, gaps, and max-width values. One unit equals `0.5rem`, so `size(2)` equals `1rem`.
+- Use the SCSS `size($value)` helper for padding, margin, gaps, and max-width values. One unit equals `0.5rem`, so `size(2)` equals `1rem`. It is defined in `assets/css/_functions.scss`; `main.scss` loads it, and component style blocks load it with `@use "~/assets/css/functions" as *;`.
 - Use `rem`-based font-size tokens. Avoid odd, arbitrary font-size values.
 - Keep the light and dark themes accessible and verify contrast when changing colors.
 - Preserve the responsive layout, especially the mobile hero, portrait, orbit decorations, forms, and technology grid.
