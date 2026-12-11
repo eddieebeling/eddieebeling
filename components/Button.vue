@@ -48,10 +48,13 @@ defineProps({
   align-items: center;
   gap: size(2.5);
   padding: size(1.875) size(2.25) size(1.875) size(2.5);
+  border: 0;
+  font: inherit;
   font-size: var(--ee-theme-font-size-action);
   letter-spacing: .08em;
   text-transform: uppercase;
   font-weight: 700;
+  cursor: pointer;
   transition: transform .2s ease, background .2s ease, color .2s ease;
 
   &:hover { transform: translateY(-2px); }
