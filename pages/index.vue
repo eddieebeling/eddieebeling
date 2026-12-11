@@ -7,7 +7,7 @@
         <p class="eyebrow"><span class="eyebrow__dot" /> {{ content.hero.eyebrow }}</p>
         <h1>{{ content.hero.heading.lead }} <em>{{ content.hero.heading.emphasis }}</em></h1>
         <p class="hero__intro">{{ content.hero.intro }}</p>
-        <div class="hero__actions"><a class="button button--primary" href="#experience">{{ content.hero.actions.experience }} <span class="button__icon" aria-hidden="true">{{ content.ui.downArrowIcon }}</span></a><a class="text-link" :href="socialLinks.github.href" target="_blank" rel="noreferrer">{{ content.hero.actions.github }} <span class="text-link__icon" aria-hidden="true">{{ content.ui.externalLinkIcon }}</span></a></div>
+        <div class="hero__actions"><Button href="#experience" :icon="content.ui.downArrowIcon">{{ content.hero.actions.experience }}</Button><TextLink :href="socialLinks.github.href" :icon="content.ui.externalLinkIcon" external>{{ content.hero.actions.github }}</TextLink></div>
         <div class="hero__note"><span class="hero__line" /><span>{{ content.hero.note.prefix }} <strong>{{ content.hero.note.company }}</strong> · {{ content.hero.note.location }}</span></div>
       </div>
       <div class="hero__visual" :aria-label="content.hero.visual.ariaLabel">
@@ -22,7 +22,7 @@
 
     <section id="about" class="about shell">
       <div class="section-label">{{ content.sections.about.label }}</div>
-      <div class="about__grid"><h2>{{ content.about.heading }}</h2><div class="about__copy"><p v-for="paragraph in content.about.paragraphs" :key="paragraph">{{ paragraph }}</p><a class="text-link" :href="socialLinks.linkedin.href" target="_blank" rel="noreferrer">{{ content.about.linkedInLabel }} <span class="text-link__icon" aria-hidden="true">{{ content.ui.externalLinkIcon }}</span></a></div></div>
+      <div class="about__grid"><h2>{{ content.about.heading }}</h2><div class="about__copy"><p v-for="paragraph in content.about.paragraphs" :key="paragraph">{{ paragraph }}</p><TextLink :href="socialLinks.linkedin.href" :icon="content.ui.externalLinkIcon" external>{{ content.about.linkedInLabel }}</TextLink></div></div>
     </section>
 
     <section id="technologies" class="technologies shell">
@@ -35,7 +35,7 @@
       <div class="section-label">{{ content.sections.experience.label }}</div>
       <div class="career__heading"><h2>{{ content.experience.heading.lead }}<span>{{ content.experience.heading.emphasis }}</span></h2><div class="career__meta"><strong>{{ content.experience.meta.role }}</strong><span>{{ content.experience.meta.status }}<br />{{ content.experience.meta.location }}</span></div></div>
       <div class="career__list"><article v-for="item in content.experience.roles" :key="`${item.company}-${item.years}`" class="career__row"><span class="career__years">{{ item.years }}</span><div class="career__main"><h3>{{ item.role }}</h3><p>{{ item.detail }}</p></div><span class="career__company">{{ item.company }}</span></article></div>
-      <div class="career__footer"><span>{{ content.experience.footerLabel }}</span><a class="text-link" :href="socialLinks.linkedin.href" target="_blank" rel="noreferrer">{{ content.experience.linkedInLabel }} <span class="text-link__icon" aria-hidden="true">{{ content.ui.externalLinkIcon }}</span></a></div>
+      <div class="career__footer"><span>{{ content.experience.footerLabel }}</span><TextLink :href="socialLinks.linkedin.href" :icon="content.ui.externalLinkIcon" external>{{ content.experience.linkedInLabel }}</TextLink></div>
     </section>
 
     <section id="contact" class="contact shell">
@@ -49,7 +49,7 @@
             <div class="contact-form__grid"><label class="contact-form__label"><span class="contact-form__label-text">{{ content.contact.form.name }}</span><input class="contact-form__control" type="text" name="name" autocomplete="name" :placeholder="content.contact.form.namePlaceholder" required /></label><label class="contact-form__label"><span class="contact-form__label-text">{{ content.contact.form.email }}</span><input class="contact-form__control" type="email" name="email" autocomplete="email" :placeholder="content.contact.form.emailPlaceholder" required /></label></div>
             <label class="contact-form__label"><span class="contact-form__label-text">{{ content.contact.form.topic }}</span><select class="contact-form__control" name="project-type" value=""><option value="" disabled>{{ content.contact.form.topicPlaceholder }}</option><option v-for="option in content.contact.form.topicOptions" :key="option.value" :value="option.value">{{ option.label }}</option></select></label>
             <label class="contact-form__label"><span class="contact-form__label-text">{{ content.contact.form.message }}</span><textarea class="contact-form__control" name="message" rows="4" :placeholder="content.contact.form.messagePlaceholder" required /></label>
-            <button class="button button--primary contact-form__submit" type="submit">{{ content.contact.form.submit }} <span class="button__icon" aria-hidden="true">{{ content.ui.externalLinkIcon }}</span></button>
+            <Button class="contact-form__submit" type="submit" :icon="content.ui.externalLinkIcon">{{ content.contact.form.submit }}</Button>
             <p class="contact-form__note">{{ content.contact.form.note }}</p>
           </form>
           <div class="contact__aside"><span class="contact__aside-label">{{ content.contact.socialLabel }}</span><a v-for="link in content.contact.socialLinks" :key="link.label" class="contact__social-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }} {{ content.ui.externalLinkIcon }}</a></div>
