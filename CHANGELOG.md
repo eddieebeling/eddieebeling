@@ -8,6 +8,9 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - `CHANGELOG.md`.
 - `ds-inspection/`: the first design system inspection (2026-12-11, 50/100), with the system profile (`GARAGE.md`), the report and the work order. The findings are tracked as issues #2–#10.
 
+### Changed
+- "Claude Design" is now "Claude" in the technologies list (`content/portfolio.md` and the Technology Grid story).
+
 ## 2026-12-11
 
 ### Added
