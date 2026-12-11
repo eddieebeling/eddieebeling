@@ -1,0 +1,34 @@
+# Changelog
+
+Notable changes to the eddieebeling.com site and its design system. Each merged pull request gets one entry, newest first. The site isn't versioned, so entries are grouped by merge date (Arizona time).
+
+## Unreleased
+
+### Added
+- `CHANGELOG.md`.
+- `ds-inspection/`: the first design system inspection (2026-12-11, 50/100), with the system profile (`GARAGE.md`), the report and the work order. The findings are tracked as issues #2–#10.
+
+## 2026-12-11
+
+### Added
+- `NavLink` component with its own story, used for the primary navigation in `SiteHeader` (#11).
+
+### Fixed
+- `Button` resets `border`, `font` and `cursor`, so a native `<button>` matches the link version; the contact-form override was removed (#11).
+- Storybook serves `public/` through `staticDirs`, so the portrait loads in stories (#11).
+
+### Changed
+- `master` is protected by the "Protect master" ruleset. Changes need a pull request and a passing Netlify deploy preview, and force-pushes and deletion are blocked (#10).
+
+## 2026-12-10
+
+### Added
+- `Button` and `TextLink` Vue components, with their BEM styles in their SFCs and their own stories (#1).
+- `size()` spacing helper extracted to `assets/css/_functions.scss` so component styles can use it (#1).
+
+### Changed
+- Pages and stories use `Button` and `TextLink` in place of raw `.button` and `.text-link` markup, and AGENTS.md documents the component conventions (#1).
+
+## Before 2026-12-10
+
+Earlier history (the Storybook setup, the BEM refactor, editable Markdown content and Style Dictionary tokens) is in the git log.
