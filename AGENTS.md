@@ -15,7 +15,7 @@ The site showcases Eddie's experience, preferred technologies, and professional 
 - Use JavaScript and Vue SFCs. Do not introduce TypeScript.
 - In Vue SFCs, keep the `<template>` block before the `<script setup>` block, followed by an optional `<style lang="scss">` block.
 - Page routes live in `pages/`.
-- Global styling (base elements, layout utilities, and page sections) lives in `assets/css/main.scss`. Reusable UI components such as `components/Button.vue` and `components/TextLink.vue` own their styles in their SFC.
+- Global styling (base elements, layout utilities, the site header layout, and the About, Technologies and Experience page sections) lives in `assets/css/main.scss`. Components own their styles in their SFC: UI pieces such as `Button`, `TextLink`, `FormField`, `SectionLabel`, `Eyebrow` and `ThemeToggle`, and page sections such as `HeroSection`, `ContactSection` and `SiteFooter`.
 - Static assets live in `public/`.
 - Nuxt configuration lives in `nuxt.config.js`.
 - The site is statically generated for Netlify.
@@ -95,7 +95,7 @@ Start Storybook through the Nuxt development server:
 npm run storybook
 ```
 
-Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
+Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. When a story needs real site copy, import it from `.storybook/portfolio.js`, which reads the frontmatter of `content/portfolio.md`, instead of copying the text into the story. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
 
 Generate the static production site:
 

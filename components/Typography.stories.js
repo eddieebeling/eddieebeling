@@ -1,9 +1,11 @@
+import Eyebrow from "./Eyebrow.vue";
+import SectionLabel from "./SectionLabel.vue";
 import TextLink from "./TextLink.vue";
 
 const typographyShowcase = `
   <div style="display: grid; gap: 3rem; width: min(100%, 64rem);">
     <div>
-      <p class="section-label">Typography</p>
+      <SectionLabel as="p">Typography</SectionLabel>
       <h1>Thoughtful digital experiences.</h1>
       <p style="max-width: 38rem; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-body); line-height: 1.75;">
         A practical type system for clear product stories, professional details, and expressive editorial moments.
@@ -21,7 +23,7 @@ const typographyShowcase = `
     </div>
 
     <div style="display: grid; gap: 1rem;">
-      <p class="eyebrow">Eyebrow / supporting label</p>
+      <Eyebrow>Eyebrow / supporting label</Eyebrow>
       <p style="margin: 0; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-supporting); line-height: 1.75;">
         Supporting text for short descriptions, context, and form guidance.
       </p>
@@ -42,7 +44,7 @@ export default {
 
 export const Showcase = {
   render: () => ({
-    components: { TextLink },
+    components: { Eyebrow, SectionLabel, TextLink },
     template: typographyShowcase,
   }),
 };

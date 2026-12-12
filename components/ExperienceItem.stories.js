@@ -1,43 +1,32 @@
-const experienceItemTemplate = (item) => `
-  <article class="career__row" style="width: min(100%, 72rem);">
-    <span class="career__years">${item.years}</span>
-    <div class="career__main">
-      <h3>${item.role}</h3>
-      <p>${item.detail}</p>
-    </div>
-    <span class="career__company">${item.company}</span>
-  </article>
-`;
+import ExperienceItem from "./ExperienceItem.vue";
+import { portfolio } from "../.storybook/portfolio";
 
-const defaultItem = {
-  years: "2021 — now",
-  role: "Senior Software Engineer",
-  company: "Dot Foods",
-  detail: "Scalable web applications, front-end architecture, and product-minded engineering with Optimizely DXP.",
-};
-
-const earlierItem = {
-  years: "2015 — 2017",
-  role: "Senior UI/UX Developer",
-  company: "H. D. Smith",
-  detail: "Designed and developed ecommerce experiences, contributed to mobile development, and established front-end architecture and reusable UI patterns.",
-};
+const [currentRole, ...earlierRoles] = portfolio.experience.roles;
 
 export default {
   title: "Patterns/Experience Item",
+  component: ExperienceItem,
   parameters: {
-    layout: "centered",
+    layout: "padded",
   },
+  argTypes: {
+    years: { control: "text" },
+    role: { control: "text" },
+    company: { control: "text" },
+    detail: { control: "text" },
+  },
+  render: (args) => ({
+    components: { ExperienceItem },
+    setup: () => ({ args }),
+    template: `<div style="max-width: 72rem;"><ExperienceItem v-bind="args" /></div>`,
+  }),
 };
 
 export const CurrentRole = {
-  render: () => ({
-    template: experienceItemTemplate(defaultItem),
-  }),
+  args: { ...currentRole },
 };
 
+// The earliest role, whose long title wraps to two lines on narrow screens.
 export const EarlierRole = {
-  render: () => ({
-    template: experienceItemTemplate(earlierItem),
-  }),
+  args: { ...earlierRoles.at(-1) },
 };

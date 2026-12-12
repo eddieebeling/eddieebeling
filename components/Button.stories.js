@@ -1,6 +1,7 @@
 import { expect, fn, userEvent, within } from "storybook/test";
 import Button from "./Button.vue";
 import NavLink from "./NavLink.vue";
+import SectionLabel from "./SectionLabel.vue";
 import TextLink from "./TextLink.vue";
 
 export default {
@@ -73,11 +74,11 @@ export const IconOnly = {
 
 export const Showcase = {
   render: () => ({
-    components: { Button, TextLink },
+    components: { Button, SectionLabel, TextLink },
     template: `
       <div style="display: grid; gap: 2rem; min-width: min(100%, 42rem);">
         <div>
-          <p class="section-label">Action styles</p>
+          <SectionLabel as="p">Action styles</SectionLabel>
           <h2>Buttons and links</h2>
           <p>Shared action patterns across the portfolio, previewed in the active theme.</p>
         </div>
