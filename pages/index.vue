@@ -53,7 +53,7 @@
               <Button class="contact-form__submit" type="submit" :icon="content.ui.externalLinkIcon">{{ content.contact.form.submit }}</Button>
               <p class="contact-form__note">{{ content.contact.form.note }}</p>
             </form>
-            <div class="contact__aside"><span class="contact__aside-label">{{ content.contact.socialLabel }}</span><a v-for="link in content.contact.socialLinks" :key="link.label" class="contact__social-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }} {{ content.ui.externalLinkIcon }}</a></div>
+            <div class="contact__aside"><span class="contact__aside-label">{{ content.contact.socialLabel }}</span><a v-for="link in content.contact.socialLinks" :key="link.label" class="contact__social-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }} <span aria-hidden="true">{{ content.ui.externalLinkIcon }}</span><span class="sr-only">{{ ` ${content.ui.newTabLabel}` }}</span></a></div>
           </div>
         </div>
       </section>

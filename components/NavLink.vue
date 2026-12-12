@@ -12,11 +12,14 @@ defineProps({
 </script>
 
 <style lang="scss">
+@use "~/assets/css/functions" as *;
+
 .nav-link {
   color: var(--ee-theme-text-secondary);
   font-size: var(--ee-theme-font-size-navigation);
   transition: color .2s ease;
 
-  &:hover { color: var(--ee-theme-contrast); }
+  &:hover, &:focus-visible { color: var(--ee-theme-contrast); }
+  &:focus-visible { @include focus-ring; }
 }
 </style>

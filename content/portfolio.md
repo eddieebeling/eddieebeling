@@ -8,6 +8,7 @@ ui:
   externalLinkIcon: "↗︎"
   downArrowIcon: "↓︎"
   upArrowIcon: "↑"
+  newTabLabel: "(opens in new tab)"
   lightThemeIcon: "☼"
   darkThemeIcon: "☾"
 brand:

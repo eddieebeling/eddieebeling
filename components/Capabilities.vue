@@ -60,7 +60,7 @@ const paused = ref(false);
     transition: color .2s ease, border-color .2s ease;
 
     &:hover, &:focus-visible { border-color: var(--ee-theme-contrast); color: var(--ee-theme-contrast); }
-    &:focus-visible { outline: 2px solid var(--ee-theme-contrast); outline-offset: 2px; }
+    &:focus-visible { @include focus-ring; }
   }
 
   &__icon {

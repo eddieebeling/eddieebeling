@@ -1,4 +1,6 @@
+import { expect, within } from "storybook/test";
 import TextLink from "./TextLink.vue";
+import { useSiteContentStore } from "~/stores/siteContent";
 
 export default {
   title: "Design System/Text Links",
@@ -32,6 +34,21 @@ export const External = {
     label: "View GitHub",
     href: "https://github.com/eddieebeling",
     external: true,
+  },
+  render: (args) => ({
+    components: { TextLink },
+    setup() {
+      useSiteContentStore().setContent({ ui: { newTabLabel: "(opens in new tab)" } });
+      return { args };
+    },
+    template: `<TextLink v-bind="args">{{ args.label }}</TextLink>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole("link");
+
+    // The arrow is hidden; screen readers hear that the link opens a new tab.
+    await expect(link).toHaveAccessibleName("View GitHub (opens in new tab)");
+    await expect(link).toHaveAttribute("target", "_blank");
   },
 };
 

@@ -30,7 +30,8 @@ section[id]:not(#top) { scroll-margin-top: size(4); }
 
   &__theme-toggle { transition: color .2s ease, border-color .2s ease; }
   &__theme-toggle:hover, &__theme-toggle:focus-visible { color: var(--ee-theme-contrast); }
-  &__theme-toggle:hover, &__theme-toggle:focus-visible { border-color: var(--ee-theme-contrast); outline: none; }
+  &__theme-toggle:hover, &__theme-toggle:focus-visible { border-color: var(--ee-theme-contrast); }
+  &__wordmark:focus-visible, &__theme-toggle:focus-visible { @include focus-ring; }
 
   @media (max-width: 800px) {
     height: 76px;
@@ -41,7 +42,8 @@ section[id]:not(#top) { scroll-margin-top: size(4); }
 }
 
 .contact__social-link, .site-footer__link { transition: color .2s ease, border-color .2s ease; }
-.contact__social-link:hover, .site-footer__link:hover { color: var(--ee-theme-contrast); }
+.contact__social-link:hover, .site-footer__link:hover, .contact__social-link:focus-visible, .site-footer__link:focus-visible { color: var(--ee-theme-contrast); }
+.contact__social-link:focus-visible, .site-footer__link:focus-visible { @include focus-ring; }
 
 .eyebrow {
   display: flex;
