@@ -95,7 +95,7 @@ Start Storybook through the Nuxt development server:
 npm run storybook
 ```
 
-Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
+Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. When a story needs real site copy, import it from `.storybook/portfolio.js`, which reads the frontmatter of `content/portfolio.md`, instead of copying the text into the story. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
 
 Generate the static production site:
 

@@ -35,7 +35,7 @@
       <section id="experience" class="career shell">
         <div class="section-label">{{ content.sections.experience.label }}</div>
         <div class="career__heading"><h2>{{ content.experience.heading.lead }}<span>{{ content.experience.heading.emphasis }}</span></h2><div class="career__meta"><strong>{{ content.experience.meta.role }}</strong><span>{{ content.experience.meta.status }}<br />{{ content.experience.meta.location }}</span></div></div>
-        <div class="career__list"><article v-for="item in content.experience.roles" :key="`${item.company}-${item.years}`" class="career__row"><span class="career__years">{{ item.years }}</span><div class="career__main"><h3>{{ item.role }}</h3><p>{{ item.detail }}</p></div><span class="career__company">{{ item.company }}</span></article></div>
+        <div class="career__list"><ExperienceItem v-for="item in content.experience.roles" :key="`${item.company}-${item.years}`" :years="item.years" :role="item.role" :company="item.company" :detail="item.detail" /></div>
         <div class="career__footer"><span>{{ content.experience.footerLabel }}</span><TextLink :href="socialLinks.linkedin.href" :icon="content.ui.externalLinkIcon" external>{{ content.experience.linkedInLabel }}</TextLink></div>
       </section>
 

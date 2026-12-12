@@ -152,12 +152,6 @@ h2 span { color: var(--ee-theme-action); font-family: var(--ee-theme-font-displa
   &__meta { display: flex; flex-direction: column; gap: space(xl); min-width: 240px; padding-bottom: space(md); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: var(--ee-theme-line-height-relaxed); }
   &__meta strong { color: var(--ee-theme-text-primary); font-size: var(--ee-theme-font-size-supporting); font-weight: 400; }
   &__list { border-top: 1px solid var(--ee-theme-border-subtle); }
-  &__row { display: grid; grid-template-columns: minmax(min-content, 125px) 1fr minmax(min-content, 230px); gap: space(jumbo); align-items: start; padding: space(xxl) 0; border-bottom: 1px solid var(--ee-theme-border-subtle); transition: padding-inline-start var(--ee-theme-duration-base) ease; }
-  &__row:hover { padding-inline-start: space(xl); }
-  &__years, &__company { color: var(--ee-theme-accent-emphasis); font-size: var(--ee-theme-font-size-meta); letter-spacing: var(--ee-theme-letter-spacing-wide); }
-  &__company { justify-self: end; color: var(--ee-theme-text-primary); text-align: end; }
-  &__main h3 { margin: 0 0 space(default); font-size: var(--ee-theme-font-size-emphasis); font-weight: 400; letter-spacing: var(--ee-theme-letter-spacing-tight); }
-  &__main p { max-width: size(58.75); margin: 0; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: var(--ee-theme-line-height-relaxed); }
   &__footer { display: flex; justify-content: space-between; align-items: center; gap: space(xxl); margin-top: space(xxl); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); }
 
   @media (max-width: $breakpoint-mobile) {
@@ -165,11 +159,6 @@ h2 span { color: var(--ee-theme-action); font-family: var(--ee-theme-font-displa
 
     &__heading { display: block; margin: space(jumbo) 0 space(section-sm); }
     &__meta { margin-top: space(jumbo); }
-    &__row { grid-template-columns: minmax(min-content, 82px) 1fr; gap: space(xl); }
-    &__company { grid-column: 2; justify-self: start; grid-row: 1; color: var(--ee-theme-accent-emphasis); text-align: start; }
-    &__main { grid-column: 2; grid-row: 2; padding-top: space(default); }
-    &__years { grid-column: 1; grid-row: 1 / span 2; }
-    &__row:hover { padding-inline-start: 0; }
     &__footer { display: block; line-height: var(--ee-theme-line-height-relaxed); }
     &__footer .text-link { display: inline-block; margin-top: space(lg); }
   }
