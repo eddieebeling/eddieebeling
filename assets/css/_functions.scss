@@ -1,9 +1,12 @@
+// Layouts switch to their single-column, mobile arrangement at or below this width.
+$breakpoint-mobile: 800px;
+
 @function size($value) {
   @return $value * 0.5rem;
 }
 
 // Keyboard focus outline shared by every interactive element.
 @mixin focus-ring {
-  outline: 2px solid var(--ee-theme-contrast);
+  outline: 2px solid var(--ee-theme-action);
   outline-offset: 3px;
 }

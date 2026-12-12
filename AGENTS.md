@@ -36,8 +36,9 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 - Build reusable UI elements as Vue components that keep their BEM styles in an unscoped `<style lang="scss">` block, for example `Button.vue` (`button`, `button--primary`, `button__icon`) and `TextLink.vue` (`text-link`, `text-link__icon`). Use these components instead of repeating their markup in pages or stories. Leave context-specific overrides, such as spacing for a link inside a section, with that section's styles in `main.scss`.
 - Component styles load only where the component is rendered, so stories must import and register components such as `Button` and `TextLink` rather than using raw class markup.
 - Use semantic CSS custom properties prefixed with `--ee-theme-`.
-- Keep theme values in `tokens/dark.json` and `tokens/light.json`.
-- Use semantic token names such as `primary`, `secondary`, `contrast`, `surface`, `border`, `accent`, and `text`; do not name tokens after literal colors.
+- Keep values that differ by theme in `tokens/dark.json` and `tokens/light.json`, and values shared by every theme (fonts, font sizes, line heights, letter spacing, durations) in `tokens/base.json`.
+- Use the line-height, letter-spacing and duration tokens instead of literal values, and the `$breakpoint-mobile` SCSS variable instead of writing `800px` in media queries.
+- Use semantic token names such as `primary`, `secondary`, `action`, `surface`, `border`, `accent`, and `text`; do not name tokens after literal colors.
 - Use the SCSS `size($value)` helper for padding, margin, gaps, and max-width values. One unit equals `0.5rem`, so `size(2)` equals `1rem`. It is defined in `assets/css/_functions.scss`; `main.scss` loads it, and component style blocks load it with `@use "~/assets/css/functions" as *;`.
 - Use `rem`-based font-size tokens. Avoid odd, arbitrary font-size values.
 - Keep the light and dark themes accessible and verify contrast when changing colors.
@@ -49,12 +50,14 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 
 Token source files:
 
+- `tokens/base.json` — values shared by every theme, output once under `:root`.
 - `tokens/dark.json` — default dark theme.
 - `tokens/light.json` — light theme.
 - `build.js` — Style Dictionary configuration.
 
 Generated files:
 
+- `assets/css/_tokens-base.scss`
 - `assets/css/_tokens-dark.scss`
 - `assets/css/_tokens-light.scss`
 

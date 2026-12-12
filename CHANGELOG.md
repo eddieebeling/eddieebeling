@@ -4,6 +4,11 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 
 ## Unreleased
 
+### Changed
+- Tokens: `contrast`, `contrast-surface`, `contrast-surface-hover` and `contrast-foreground` are now `action`, `action-surface`, `action-surface-hover` and `action-foreground` (#7).
+- Tokens: fonts and font sizes, which never differ by theme, moved from `tokens/dark.json` and `tokens/light.json` to a new `tokens/base.json`, output once under `:root` in `_tokens-base.scss` (#7).
+- Line height, letter spacing and transition duration now come from tokens, and media queries use a `$breakpoint-mobile` SCSS variable instead of `800px`. Near-duplicate values were snapped to a scale of 7 line heights (from 10) and 7 letter spacings (from 12), with one duration (from 2). Line breaks are unchanged at 1280px, 375px and 320px (#7).
+
 ### Added
 - CI: a GitHub Actions workflow runs the build, `git diff --check`, and Storybook interaction and axe accessibility tests on every pull request (#2).
 - Storybook a11y addon, so the Accessibility panel shows axe results for each story (#2).

@@ -22,10 +22,10 @@
     },
     "accent": { "value": "#9e5cff", "type": "color" },
     "accent-emphasis": { "value": "#c291ff", "type": "color" },
-    "contrast": { "value": "#ddff7b", "type": "color" },
-    "contrast-surface": { "value": "#ddff7b", "type": "color" },
-    "contrast-surface-hover": { "value": "#efffae", "type": "color" },
-    "contrast-foreground": { "value": "#11130a", "type": "color" },
+    "action": { "value": "#ddff7b", "type": "color" },
+    "action-surface": { "value": "#ddff7b", "type": "color" },
+    "action-surface-hover": { "value": "#efffae", "type": "color" },
+    "action-foreground": { "value": "#11130a", "type": "color" },
     "visual": {
       "shadow": { "value": "rgba(99, 43, 182, 0.25)", "type": "color" },
       "glow": { "value": "rgba(120, 52, 255, 0.28)", "type": "color" },
@@ -39,25 +39,6 @@
       "ring-soft": { "value": "rgba(194, 145, 255, 0.025)", "type": "color" },
       "ring-faint": { "value": "rgba(194, 145, 255, 0.02)", "type": "color" },
       "glow": { "value": "rgba(155, 70, 255, 0.24)", "type": "color" }
-    },
-    "font": {
-      "display": { "value": "Georgia, \"Times New Roman\", serif", "type": "fontFamily" },
-      "body": { "value": "Arial, Helvetica, sans-serif", "type": "fontFamily" }
-    },
-    "font-size": {
-      "display-hero": { "value": "clamp(3.875rem, 7.2vw, 6.5rem)", "type": "string" },
-      "display-section": { "value": "clamp(2.5rem, 5.5vw, 4.5rem)", "type": "string" },
-      "display-contact": { "value": "clamp(3.375rem, 7vw, 5.625rem)", "type": "string" },
-      "display-mobile": { "value": "clamp(3.625rem, 17vw, 6.125rem)", "type": "string" },
-      "brand": { "value": "0.75rem", "type": "dimension" },
-      "navigation": { "value": "0.75rem", "type": "dimension" },
-      "action": { "value": "0.75rem", "type": "dimension" },
-      "body": { "value": "1rem", "type": "dimension" },
-      "supporting": { "value": "0.875rem", "type": "dimension" },
-      "meta": { "value": "0.75rem", "type": "dimension" },
-      "label": { "value": "0.625rem", "type": "dimension" },
-      "emphasis": { "value": "1.125rem", "type": "dimension" },
-      "symbol": { "value": "1.125rem", "type": "dimension" }
     }
   }
 }

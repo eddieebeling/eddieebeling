@@ -40,9 +40,9 @@ defineProps({
   border-bottom: 1px solid var(--ee-theme-border-link);
   padding-bottom: size(.75);
   font-size: var(--ee-theme-font-size-action);
-  transition: color .2s ease, border-color .2s ease;
+  transition: color var(--ee-theme-duration-base) ease, border-color var(--ee-theme-duration-base) ease;
 
-  &:hover, &:focus-visible { color: var(--ee-theme-contrast); }
+  &:hover, &:focus-visible { color: var(--ee-theme-action); }
   &:focus-visible { @include focus-ring; }
   &__icon { margin-inline-start: size(.875); font-size: var(--ee-theme-font-size-symbol); }
 }

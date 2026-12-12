@@ -1,6 +1,9 @@
 import StyleDictionary from "style-dictionary";
 
+// base holds values that are the same in every theme; each theme file
+// holds only the values that differ.
 const themes = [
+  { name: "base", selector: ":root" },
   { name: "dark", selector: ":root" },
   { name: "light", selector: '[data-theme="light"]' },
 ];
@@ -27,4 +30,4 @@ for (const theme of themes) {
   await styleDictionary.buildAllPlatforms();
 }
 
-console.log("Style Dictionary generated light and dark theme tokens.");
+console.log("Style Dictionary generated base, light and dark theme tokens.");

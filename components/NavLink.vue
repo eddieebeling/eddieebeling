@@ -17,9 +17,9 @@ defineProps({
 .nav-link {
   color: var(--ee-theme-text-secondary);
   font-size: var(--ee-theme-font-size-navigation);
-  transition: color .2s ease;
+  transition: color var(--ee-theme-duration-base) ease;
 
-  &:hover, &:focus-visible { color: var(--ee-theme-contrast); }
+  &:hover, &:focus-visible { color: var(--ee-theme-action); }
   &:focus-visible { @include focus-ring; }
 }
 </style>
