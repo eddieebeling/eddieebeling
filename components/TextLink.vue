@@ -5,11 +5,17 @@
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noreferrer' : undefined"
   >
-    <slot /> <span v-if="icon" class="text-link__icon" aria-hidden="true">{{ icon }}</span>
+    <slot /> <span v-if="icon" class="text-link__icon" aria-hidden="true">{{ icon }}</span><span v-if="external && newTabLabel" class="sr-only">{{ ` ${newTabLabel}` }}</span>
   </a>
 </template>
 
 <script setup>
+import { computed } from "vue";
+import { useSiteContentStore } from "~/stores/siteContent";
+
+const siteContent = useSiteContentStore();
+const newTabLabel = computed(() => siteContent.data.ui?.newTabLabel);
+
 defineProps({
   href: {
     type: String,
@@ -36,7 +42,8 @@ defineProps({
   font-size: var(--ee-theme-font-size-action);
   transition: color .2s ease, border-color .2s ease;
 
-  &:hover { color: var(--ee-theme-contrast); }
+  &:hover, &:focus-visible { color: var(--ee-theme-contrast); }
+  &:focus-visible { @include focus-ring; }
   &__icon { margin-left: size(.875); font-size: var(--ee-theme-font-size-symbol); }
 }
 </style>

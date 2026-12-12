@@ -1,3 +1,9 @@
 @function size($value) {
   @return $value * 0.5rem;
 }
+
+// Keyboard focus outline shared by every interactive element.
+@mixin focus-ring {
+  outline: 2px solid var(--ee-theme-contrast);
+  outline-offset: 3px;
+}

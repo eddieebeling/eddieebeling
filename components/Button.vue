@@ -57,14 +57,17 @@ defineProps({
   cursor: pointer;
   transition: transform .2s ease, background .2s ease, color .2s ease;
 
-  &:hover { transform: translateY(-2px); }
+  &:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-2px); }
+  &:focus-visible { @include focus-ring; }
+  &:disabled, &[aria-disabled="true"] { cursor: not-allowed; opacity: .45; }
+  &[aria-disabled="true"] { pointer-events: none; }
   &__icon { font-size: var(--ee-theme-font-size-symbol); line-height: 0; }
 
   &--primary {
     background: var(--ee-theme-contrast-surface);
     color: var(--ee-theme-contrast-foreground);
 
-    &:hover { background: var(--ee-theme-contrast-surface-hover); }
+    &:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ee-theme-contrast-surface-hover); }
   }
 
   @media (prefers-reduced-motion: reduce) {

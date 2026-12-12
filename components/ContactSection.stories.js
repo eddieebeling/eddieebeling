@@ -41,9 +41,9 @@ const contactTemplate = `
         </form>
         <div class="contact__aside">
           <span class="contact__aside-label">Elsewhere</span>
-          <a class="contact__social-link" href="https://github.com/eddieebeling" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a class="contact__social-link" href="https://www.linkedin.com/in/eddieebeling/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a class="contact__social-link" href="https://codepen.io/eddieebeling" target="_blank" rel="noreferrer">CodePen ↗</a>
+          <a class="contact__social-link" href="https://github.com/eddieebeling" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="contact__social-link" href="https://www.linkedin.com/in/eddieebeling/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="contact__social-link" href="https://codepen.io/eddieebeling" target="_blank" rel="noreferrer">CodePen <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </div>
     </div>
