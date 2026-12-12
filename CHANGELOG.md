@@ -4,6 +4,9 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 
 ## Unreleased
 
+### Inspection
+- `ds-inspection/`: the 2026-12-12 re-inspection (63/100, up from 50; the Station 5 red light is off), with an updated `GARAGE.md` and a new work order (#23).
+
 ### Changed
 - Tokens: `contrast`, `contrast-surface`, `contrast-surface-hover` and `contrast-foreground` are now `action`, `action-surface`, `action-surface-hover` and `action-foreground` (#7).
 - Tokens: fonts and font sizes, which never differ by theme, moved from `tokens/dark.json` and `tokens/light.json` to a new `tokens/base.json`, output once under `:root` in `_tokens-base.scss` (#7).
