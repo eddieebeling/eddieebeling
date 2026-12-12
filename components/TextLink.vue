@@ -38,12 +38,12 @@ defineProps({
 .text-link {
   color: var(--ee-theme-text-primary);
   border-bottom: 1px solid var(--ee-theme-border-link);
-  padding-bottom: size(.75);
+  padding-bottom: space(md);
   font-size: var(--ee-theme-font-size-action);
   transition: color var(--ee-theme-duration-base) ease, border-color var(--ee-theme-duration-base) ease;
 
   &:hover, &:focus-visible { color: var(--ee-theme-action); }
   &:focus-visible { @include focus-ring; }
-  &__icon { margin-inline-start: size(.875); font-size: var(--ee-theme-font-size-symbol); }
+  &__icon { margin-inline-start: space(default); font-size: var(--ee-theme-font-size-symbol); }
 }
 </style>
