@@ -44,6 +44,6 @@ defineProps({
 
   &:hover, &:focus-visible { color: var(--ee-theme-contrast); }
   &:focus-visible { @include focus-ring; }
-  &__icon { margin-left: size(.875); font-size: var(--ee-theme-font-size-symbol); }
+  &__icon { margin-inline-start: size(.875); font-size: var(--ee-theme-font-size-symbol); }
 }
 </style>

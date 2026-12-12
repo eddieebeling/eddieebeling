@@ -33,7 +33,7 @@ const paused = ref(false);
   &__track { display: flex; width: max-content; animation: capabilities-scroll 36s linear infinite; }
   &:hover &__track, &--paused &__track { animation-play-state: paused; }
   &__list { display: flex; margin: size(0); padding: size(0); list-style: none; }
-  &__item { display: flex; align-items: center; gap: size(3.5); padding-right: size(3.5); color: var(--ee-theme-text-on-strip); font-size: var(--ee-theme-font-size-meta); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  &__item { display: flex; align-items: center; gap: size(3.5); padding-inline-end: size(3.5); color: var(--ee-theme-text-on-strip); font-size: var(--ee-theme-font-size-meta); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
   &__marker { width: 5px; height: 5px; border-radius: 50%; background: var(--ee-theme-accent-emphasis); }
 
   &__controls {
