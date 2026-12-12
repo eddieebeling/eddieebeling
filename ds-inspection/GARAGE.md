@@ -1,38 +1,38 @@
 # GARAGE.md — eddieebeling.com design system
-_Checked in: 2026-12-11 · Re-confirm at next inspection_
+_Checked in: 2026-12-11 · Re-confirmed: 2026-12-12 (re-inspection) · Re-confirm at next inspection_
 
 ## Vehicle
 - System: the in-repo design system behind Eddie Ebeling's portfolio (eddieebeling.com). It has no separate name.
 - Team: one person (Eddie), working on it alongside everything else · Consumers: 1 (the portfolio site itself, plus the Storybook at `/storybook/`)
-- Age: the repo dates from 2021-10-06. The current system started in Aug–Dec 2026: BEM refactor (2026-08-13), editable content (2026-08-15), Storybook (2026-12-08), Button/TextLink components (2026-12-10, PR #1) and NavLink (2026-12-11).
-- Reason for service: routine first inspection while the component layer is being built out (current branch `navlink-component`).
+- Age: the repo dates from 2021-10-06. The current system started in Aug–Dec 2026: BEM refactor (2026-08-13), editable content (2026-08-15), Storybook (2026-12-08), Button/TextLink (2026-12-10, PR #1), NavLink (2026-12-11), and the work-order push of 2026-12-11/12 (PRs #12–#22: CI, accessibility fixes, logical properties, token tiers and spacing scale, theme store, and nine extracted components).
+- Reason for service: re-inspection the day after the first one, to measure the work-order push.
 
 ## Assets
-- Design library: none confirmed. These are the defaults Eddie accepted: code and Storybook are the source of truth. "Figma" appears in the site's technology list, but no library was named.
-- Code library: Nuxt 3 / Vue 3 SFCs in `components/`. There are 4 components (`Button`, `TextLink`, `NavLink`, `SiteHeader`). Global and section styles are in `assets/css/main.scss` (BEM). Tokens go from `tokens/{dark,light}.json` through Style Dictionary (`build.js`) to `assets/css/_tokens-*.scss`, which are generated and committed. Spacing uses the `size()` helper in `_functions.scss`. Nothing is published to npm; the site is the only consumer.
-- Docs: Storybook 10 (`@nuxtjs/storybook`), with 13 `*.stories.js` files next to the components. It has a Light/Dark theme toolbar and is built to `dist/storybook`. The README has a Storybook section and a Theme tokens section.
-- Process: public GitHub repo `eddieebeling/eddieebeling`, using branches and PRs (PR #1 merged, with Netlify deploy-preview checks and a Copilot review). `master` is unprotected. Issues are enabled but unused. There's no CHANGELOG, CONTRIBUTING guide, PR template, release or git tag. Netlify builds with `npm run generate`.
-- AI surface: `AGENTS.md`, a detailed rules file covering architecture, BEM, token naming, `size()` and validation steps. There's also `.openai/hosting.json`. No llms.txt, MCP server, Code Connect or component metadata.
+- Design library: none. Re-confirmed 2026-12-12: code and Storybook are the source of truth.
+- Code library: Nuxt 3 / Vue 3 SFCs in `components/`. There are 14 components: UI pieces (`Button`, `TextLink`, `NavLink`, `SectionLabel`, `Eyebrow`, `FormField`, `ThemeToggle`, `TechnologyGrid`, `ExperienceItem`) and page sections (`SiteHeader`, `HeroSection`, `Capabilities`, `ContactSection`, `SiteFooter`). Each owns its styles; `assets/css/main.scss` keeps base styles, the site-header layout and the About, Technologies and Experience sections. Tokens go from `tokens/{base,dark,light}.json` through Style Dictionary (`build.js`) to generated `assets/css/_tokens-*.scss`. `space()` (fails the build off-scale) and `size()` live in `_functions.scss`. Pinia stores: `siteContent` and `theme`. Nothing is published to npm.
+- Docs: Storybook 10 (`@nuxtjs/storybook`), with 17 story files and 33 stories next to the components, a Light/Dark toolbar, and the a11y addon. Stories take real copy from `content/portfolio.md` through `.storybook/portfolio.js`. Built to `dist/storybook` and published at `/storybook/`. README and `CHANGELOG.md` at the root.
+- Process: public GitHub repo `eddieebeling/eddieebeling`. The "Protect master" ruleset requires a PR, the "Build and test" CI check and the Netlify deploy preview, and blocks force-pushes and deletion. Issues are labeled (`inspection`, `fix-now`, `scheduled`, `accessibility`). `CHANGELOG.md` exists. No CONTRIBUTING guide, PR template, release or tag. Netlify builds with `npm run generate` on a free plan (300 credits a month, renewing on the 20th).
+- AI surface: `AGENTS.md`, a detailed rules file (architecture, BEM, tokens, `space()`/`size()`, validation, CI, story copy helper). No llms.txt, MCP server, Code Connect, Storybook autodocs or component descriptions.
 
 ## Evidence access map
 | Asset | Access | Verified how |
 |---|---|---|
-| Design library | none (treated as "no library") | No Figma or design-tool tools are available in this session. `DesignSync` exists, but it serves claude.ai/design projects, not Figma, so it was not used. No Code Connect files (`*.figma.*`) in the repo. |
-| Code library | live | Read all 4 components, `main.scss`, both token files, `build.js` and `pages/index.vue` |
-| Docs | live (source) | Read the Storybook config and 6 of the 13 story files. The built Storybook was not opened in a browser. |
-| Process | live | `git log`, plus the GitHub API after `gh auth login --web` on 2026-12-11: PRs, checks, reviews, issues, branch protection, rulesets and releases all readable. |
+| Design library | none ("no library", re-confirmed by Eddie on 2026-12-12) | No Figma or design-tool tools in this session. No Code Connect files in the repo. |
+| Code library | live | Read all 14 components, `main.scss`, `_functions.scss`, all three token files, both stores, both pages |
+| Docs | live | Read all 17 story files, README, AGENTS.md and CHANGELOG. Built Storybook rendered with Playwright earlier on 2026-12-12; the CI run executes every story. |
+| Process | live | `gh` API: PRs, issues, labels, ruleset rules, CI runs and job steps |
+| Live site | live | Playwright screenshots and computed styles against www.eddieebeling.com on 2026-12-12 |
 
 ## Known symptoms
-- None reported up front. Eddie said "go" with the defaults and no stated concerns.
+- Netlify credits ran out on 2026-12-12; production deploys are paused until 2026-12-20 (reported by Eddie). Not a design system defect, but it limits how often changes can ship.
 
 ## Probable greens
-- None claimed. Candidates the evidence supports: theme-token contrast for text and the AGENTS.md conventions.
+- None claimed by Eddie. Candidates the evidence supports: token contrast (all pass in both themes) and CI enforcement.
 
 ## Intentional deviations
-- No npm package or versioned distribution: the system has exactly one consumer (the default Eddie accepted).
-- No design library: code is canonical (the default Eddie accepted).
+- No npm package or versioned distribution: the system has exactly one consumer.
+- No design library: code is canonical. (Not yet written down in AGENTS.md.)
 
 ## Scope & frame
 - Stations this pass: all 10 · Scoring frame: solo maintainer, one consumer
 - Out of scope: the `old/` directory and untracked scratch directories (`.next`, `.vinext`, `.wrangler`, `worker/`, `db/`, `drizzle/`, `examples/`)
-- Uncommitted work in `components/TechnologyGrid.stories.js` and `content/portfolio.md` was inspected as-is and left untouched.
