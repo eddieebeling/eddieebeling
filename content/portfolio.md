@@ -43,7 +43,6 @@ hero:
     company: "Dot Foods"
     location: "Mount Sterling, IL"
   visual:
-    ariaLabel: "Portrait of Eddie Ebeling"
     imageAlt: "Eddie Ebeling"
     stampNumber: "01"
     stampWords:
@@ -63,6 +62,9 @@ capabilities:
   - "GitHub Actions automation"
   - "Google Analytics"
 capabilitiesLabel: "Capabilities"
+capabilitiesControls:
+  pause: "Pause capabilities"
+  play: "Play capabilities"
 sections:
   about:
     label: "01 / A little about me"

@@ -22,7 +22,7 @@ const heroTemplate = `
       </div>
     </div>
 
-    <div class="hero__visual" aria-label="Portrait of Eddie Ebeling">
+    <div class="hero__visual">
       <div class="hero__orbit hero__orbit--one" />
       <div class="hero__orbit hero__orbit--two" />
       <div class="hero__portrait-frame">

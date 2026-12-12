@@ -16,7 +16,7 @@ const responsiveTemplate = `
         <p class="hero__intro">The hero stacks its content and visual on narrow screens while preserving the same hierarchy and spacing rhythm.</p>
         <div class="hero__actions"><Button href="#responsive" icon="↓">Explore layout</Button></div>
       </div>
-      <div class="hero__visual" aria-label="Responsive hero visual">
+      <div class="hero__visual">
         <div class="hero__orbit hero__orbit--one" /><div class="hero__orbit hero__orbit--two" />
         <div class="hero__portrait-frame"><img src="/eddie-ebeling.jpg" alt="Eddie Ebeling" class="hero__portrait" /></div>
       </div>
@@ -24,9 +24,9 @@ const responsiveTemplate = `
 
     <section class="technologies shell">
       <div class="section-label">Grid behavior</div>
-      <div class="technologies__list">
-        <span v-for="(technology, index) in technologies" :key="technology" class="technologies__item"><small class="technologies__index">{{ String(index + 1).padStart(2, '0') }}</small>{{ technology }}</span>
-      </div>
+      <ul class="technologies__list" aria-label="Preferred technologies">
+        <li v-for="(technology, index) in technologies" :key="technology" class="technologies__item"><small class="technologies__index">{{ String(index + 1).padStart(2, '0') }}</small>{{ technology }}</li>
+      </ul>
     </section>
   </div>
 `;
