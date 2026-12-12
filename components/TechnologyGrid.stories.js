@@ -1,46 +1,25 @@
-const technologies = [
-  "Vue",
-  "Nuxt",
-  "Pinia",
-  "Vite",
-  "Storybook",
-  "Netlify",
-  "Style Dictionary",
-  "Codex",
-  "Figma",
-  "Claude",
-];
-
-const technologyGridTemplate = `
-  <section class="technologies shell">
-    <div class="section-label">02 / Preferred technologies</div>
-    <div class="technologies__heading">
-      <h2>A <span>Vue-first</span> toolkit for thoughtful digital products.</h2>
-      <p>
-        I use these tools to bring digital experiences from concept to production, shaping everything from design systems and interfaces to accessible, maintainable code.
-      </p>
-    </div>
-    <ul class="technologies__list" aria-label="Preferred technologies">
-      <li v-for="(technology, index) in technologies" :key="technology" class="technologies__item">
-        <small class="technologies__index">{{ String(index + 1).padStart(2, '0') }}</small>
-        {{ technology }}
-      </li>
-    </ul>
-  </section>
-`;
+import TechnologyGrid from "./TechnologyGrid.vue";
+import { portfolio } from "../.storybook/portfolio";
 
 export default {
   title: "Patterns/Technology Grid",
+  component: TechnologyGrid,
   parameters: {
-    layout: "fullscreen",
+    layout: "padded",
   },
-};
-
-export const Default = {
-  render: () => ({
-    setup() {
-      return { technologies };
-    },
-    template: technologyGridTemplate,
+  argTypes: {
+    items: { control: "object" },
+    label: { control: "text" },
+  },
+  args: {
+    items: portfolio.technologies.items,
+    label: portfolio.technologies.ariaLabel,
+  },
+  render: (args) => ({
+    components: { TechnologyGrid },
+    setup: () => ({ args }),
+    template: `<TechnologyGrid v-bind="args" />`,
   }),
 };
+
+export const Default = {};

@@ -1,37 +1,25 @@
-import Button from "./Button.vue";
+import HeroSection from "./HeroSection.vue";
+import SectionLabel from "./SectionLabel.vue";
+import TechnologyGrid from "./TechnologyGrid.vue";
+import { portfolio, usePortfolioContent } from "../.storybook/portfolio";
 
 const responsiveTemplate = `
   <div style="min-height: 100vh; padding: 2rem 0; background: var(--ee-theme-surface-page);">
     <div class="shell">
-      <p class="section-label">Responsive layouts</p>
+      <SectionLabel as="p">Responsive layouts</SectionLabel>
       <p style="max-width: 36rem; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-supporting); line-height: 1.75;">
         Resize the Storybook viewport to inspect how the portfolio adapts from desktop to mobile.
       </p>
     </div>
 
-    <section class="hero shell" style="min-height: 0;">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__dot" /> Responsive hero</p>
-        <h1>Clear layouts at every <em>size.</em></h1>
-        <p class="hero__intro">The hero stacks its content and visual on narrow screens while preserving the same hierarchy and spacing rhythm.</p>
-        <div class="hero__actions"><Button href="#responsive" icon="↓">Explore layout</Button></div>
-      </div>
-      <div class="hero__visual">
-        <div class="hero__orbit hero__orbit--one" /><div class="hero__orbit hero__orbit--two" />
-        <div class="hero__portrait-frame"><img src="/eddie-ebeling.jpg" alt="Eddie Ebeling" class="hero__portrait" /></div>
-      </div>
-    </section>
+    <HeroSection />
 
-    <section class="technologies shell">
-      <div class="section-label">Grid behavior</div>
-      <ul class="technologies__list" aria-label="Preferred technologies">
-        <li v-for="(technology, index) in technologies" :key="technology" class="technologies__item"><small class="technologies__index">{{ String(index + 1).padStart(2, '0') }}</small>{{ technology }}</li>
-      </ul>
-    </section>
+    <div class="shell">
+      <SectionLabel as="p">Grid behavior</SectionLabel>
+      <TechnologyGrid :items="technologies.items" :label="technologies.ariaLabel" />
+    </div>
   </div>
 `;
-
-const technologies = ["Vue", "Nuxt", "Pinia", "Vite", "Storybook", "Netlify"];
 
 export default {
   title: "Patterns/Responsive Layouts",
@@ -47,9 +35,10 @@ const createStory = (viewport) => ({
     },
   },
   render: () => ({
-    components: { Button },
+    components: { HeroSection, SectionLabel, TechnologyGrid },
     setup() {
-      return { technologies };
+      usePortfolioContent();
+      return { technologies: portfolio.technologies };
     },
     template: responsiveTemplate,
   }),
