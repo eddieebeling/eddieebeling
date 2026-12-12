@@ -1,13 +1,13 @@
 <template>
-  <main class="thank-you">
+  <div class="thank-you">
     <SiteHeader />
-    <section class="thank-you__content shell">
+    <main class="thank-you__content shell">
       <p class="eyebrow"><span class="eyebrow__dot" /> {{ content.thankYou.eyebrow }}</p>
       <h1>{{ content.thankYou.heading.lead }} <em>{{ content.thankYou.heading.emphasis }}</em></h1>
       <p>{{ content.thankYou.message }}</p>
       <Button href="/" :icon="content.ui.externalLinkIcon">{{ content.thankYou.back }}</Button>
-    </section>
-  </main>
+    </main>
+  </div>
 </template>
 
 <script setup>

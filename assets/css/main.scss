@@ -105,20 +105,6 @@ h2 span { color: var(--ee-theme-contrast); font-family: var(--ee-theme-font-disp
   }
 }
 
-.capabilities {
-  overflow: hidden;
-  border-top: 1px solid var(--ee-theme-border-subtle);
-  border-bottom: 1px solid var(--ee-theme-border-subtle);
-  background: var(--ee-theme-surface-strip);
-  padding: size(2.25) size(0);
-
-  &__track { display: flex; width: max-content; animation: scroll 36s linear infinite; }
-  &__item { display: flex; align-items: center; gap: size(3.5); padding-right: size(3.5); color: var(--ee-theme-text-on-strip); font-size: var(--ee-theme-font-size-meta); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-  &__marker { width: 5px; height: 5px; border-radius: 50%; background: var(--ee-theme-accent-emphasis); }
-}
-
-@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
 .about {
   padding: size(18.75) size(0) size(20.625);
 
@@ -141,7 +127,7 @@ h2 span { color: var(--ee-theme-contrast); font-family: var(--ee-theme-font-disp
   &__heading { display: grid; grid-template-columns: 1.1fr .9fr; gap: size(18); align-items: end; margin: size(6.875) size(0) size(5.5); }
   &__heading h2 { max-width: size(70); margin: size(0); }
   &__heading p { max-width: size(45); margin: size(0); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-supporting); line-height: 1.75; }
-  &__list { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ee-theme-border-subtle); border-left: 1px solid var(--ee-theme-border-subtle); }
+  &__list { display: grid; grid-template-columns: repeat(4, 1fr); margin: size(0); padding: size(0); list-style: none; border-top: 1px solid var(--ee-theme-border-subtle); border-left: 1px solid var(--ee-theme-border-subtle); }
   &__item { display: flex; flex-direction: column; gap: size(2.5); min-height: size(12.5); padding: size(2.75); border-right: 1px solid var(--ee-theme-border-subtle); border-bottom: 1px solid var(--ee-theme-border-subtle); color: var(--ee-theme-text-primary); font-size: var(--ee-theme-font-size-emphasis); }
   &__index { color: var(--ee-theme-accent-emphasis); font-size: var(--ee-theme-font-size-label); letter-spacing: .12em; }
 
@@ -276,5 +262,4 @@ h2 span { color: var(--ee-theme-contrast); font-family: var(--ee-theme-font-disp
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .capabilities__track { animation: none; }
 }

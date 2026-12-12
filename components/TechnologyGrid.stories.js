@@ -20,12 +20,12 @@ const technologyGridTemplate = `
         I use these tools to bring digital experiences from concept to production, shaping everything from design systems and interfaces to accessible, maintainable code.
       </p>
     </div>
-    <div class="technologies__list" aria-label="Preferred technologies">
-      <span v-for="(technology, index) in technologies" :key="technology" class="technologies__item">
+    <ul class="technologies__list" aria-label="Preferred technologies">
+      <li v-for="(technology, index) in technologies" :key="technology" class="technologies__item">
         <small class="technologies__index">{{ String(index + 1).padStart(2, '0') }}</small>
         {{ technology }}
-      </span>
-    </div>
+      </li>
+    </ul>
   </section>
 `;
 
