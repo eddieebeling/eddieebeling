@@ -12,6 +12,7 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - Line height, letter spacing and transition duration now come from tokens, and media queries use a `$breakpoint-mobile` SCSS variable instead of `800px`. Near-duplicate values were snapped to a scale of 7 line heights (from 10) and 7 letter spacings (from 12), with one duration (from 2). Line breaks are unchanged at 1280px, 375px and 320px (#7).
 
 ### Added
+- `ds-inspection/`: the 2026-12-12 re-inspection (63/100, up from 50; the Station 5 red light is off), with an updated `GARAGE.md` and a new work order (#23).
 - CI: a GitHub Actions workflow runs the build, `git diff --check`, and Storybook interaction and axe accessibility tests on every pull request (#2).
 - Storybook a11y addon, so the Accessibility panel shows axe results for each story (#2).
 - Interaction tests: a disabled `Button` can't be clicked, and the Site Header theme toggle switches `aria-pressed` and `data-theme` (#2).
