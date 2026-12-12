@@ -45,7 +45,7 @@ const formStatesTemplate = `
     <label class="contact-form__label">
       <span class="contact-form__label-text">Invalid control</span>
       <input class="contact-form__control" type="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error" />
-      <span id="email-error" class="contact-form__note" style="margin: 0; color: var(--ee-theme-contrast);">Enter a valid email address.</span>
+      <span id="email-error" class="contact-form__note" style="margin: 0; color: var(--ee-theme-action);">Enter a valid email address.</span>
     </label>
 
     <label class="contact-form__label">

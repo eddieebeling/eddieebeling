@@ -51,23 +51,23 @@ defineProps({
   border: 0;
   font: inherit;
   font-size: var(--ee-theme-font-size-action);
-  letter-spacing: .08em;
+  letter-spacing: var(--ee-theme-letter-spacing-wide);
   text-transform: uppercase;
   font-weight: 700;
   cursor: pointer;
-  transition: transform .2s ease, background .2s ease, color .2s ease;
+  transition: transform var(--ee-theme-duration-base) ease, background var(--ee-theme-duration-base) ease, color var(--ee-theme-duration-base) ease;
 
   &:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-2px); }
   &:focus-visible { @include focus-ring; }
   &:disabled, &[aria-disabled="true"] { cursor: not-allowed; opacity: .45; }
   &[aria-disabled="true"] { pointer-events: none; }
-  &__icon { font-size: var(--ee-theme-font-size-symbol); line-height: 0; }
+  &__icon { font-size: var(--ee-theme-font-size-symbol); line-height: var(--ee-theme-line-height-none); }
 
   &--primary {
-    background: var(--ee-theme-contrast-surface);
-    color: var(--ee-theme-contrast-foreground);
+    background: var(--ee-theme-action-surface);
+    color: var(--ee-theme-action-foreground);
 
-    &:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ee-theme-contrast-surface-hover); }
+    &:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ee-theme-action-surface-hover); }
   }
 
   @media (prefers-reduced-motion: reduce) {

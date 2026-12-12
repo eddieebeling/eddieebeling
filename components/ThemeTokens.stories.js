@@ -1,4 +1,5 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import baseTheme from "../tokens/base.json";
 import darkTheme from "../tokens/dark.json";
 import lightTheme from "../tokens/light.json";
 
@@ -18,8 +19,8 @@ const flattenTokens = (tokens, parent = "") =>
   }, {});
 
 const rawTokenValues = {
-  dark: flattenTokens(darkTheme.theme),
-  light: flattenTokens(lightTheme.theme),
+  dark: { ...flattenTokens(baseTheme.theme), ...flattenTokens(darkTheme.theme) },
+  light: { ...flattenTokens(baseTheme.theme), ...flattenTokens(lightTheme.theme) },
 };
 
 const tokenGroups = [
@@ -40,7 +41,7 @@ const tokenGroups = [
       "text-label",
       "accent",
       "accent-emphasis",
-      "contrast",
+      "action",
     ],
   },
   {
@@ -67,6 +68,19 @@ const typeTokens = [
   "font-size-label",
   "font-size-emphasis",
   "font-size-symbol",
+  "line-height-display",
+  "line-height-heading",
+  "line-height-tight",
+  "line-height-snug",
+  "line-height-relaxed",
+  "line-height-loose",
+  "letter-spacing-tightest",
+  "letter-spacing-tighter",
+  "letter-spacing-tight",
+  "letter-spacing-wide",
+  "letter-spacing-wider",
+  "letter-spacing-widest",
+  "duration-base",
 ];
 
 const tokenLabel = (name) => name.replaceAll("-", " ");
