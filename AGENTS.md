@@ -10,7 +10,7 @@ The site showcases Eddie's experience, preferred technologies, and professional 
 
 - Nuxt 3 with Vue 3.
 - Nuxt Content for Markdown-based site content.
-- Pinia for the runtime content store and theme state.
+- Pinia for the runtime content store (`stores/siteContent.js`) and theme state (`stores/theme.js`, which saves the visitor's choice to `localStorage` under `ee-theme`).
 - Storybook for isolated Vue component development and Light/Dark theme previews.
 - Use JavaScript and Vue SFCs. Do not introduce TypeScript.
 - In Vue SFCs, keep the `<template>` block before the `<script setup>` block, followed by an optional `<style lang="scss">` block.

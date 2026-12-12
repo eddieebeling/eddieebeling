@@ -18,6 +18,14 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: "en" },
       link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+      script: [
+        {
+          // Apply the saved theme before the first paint, so a light-theme
+          // visitor never sees the dark default flash. Keep the "ee-theme"
+          // key in step with stores/theme.js.
+          innerHTML: 'try{if(localStorage.getItem("ee-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}',
+        },
+      ],
     },
   },
 });
