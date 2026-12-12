@@ -18,7 +18,7 @@
     "border": {
       "subtle": { "value": "rgba(243, 240, 255, 0.14)", "type": "color" },
       "link": { "value": "rgba(243, 240, 255, 0.35)", "type": "color" },
-      "control": { "value": "rgba(243, 240, 255, 0.25)", "type": "color" }
+      "control": { "value": "rgba(243, 240, 255, 0.45)", "type": "color" }
     },
     "accent": { "value": "#9e5cff", "type": "color" },
     "accent-emphasis": { "value": "#c291ff", "type": "color" },
