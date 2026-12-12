@@ -7,6 +7,8 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 ### Changed
 - Tokens: `contrast`, `contrast-surface`, `contrast-surface-hover` and `contrast-foreground` are now `action`, `action-surface`, `action-surface-hover` and `action-foreground` (#7).
 - Tokens: fonts and font sizes, which never differ by theme, moved from `tokens/dark.json` and `tokens/light.json` to a new `tokens/base.json`, output once under `:root` in `_tokens-base.scss` (#7).
+- Spacing: padding, margin and gaps now use a `space` scale in `tokens/base.json` (`none`, `sm` 4px, `md` 6px, `default` 8px, `lg` 12px, `xl` 16px, `xxl` 24px, `jumbo` 32px, and `section-sm` 48px through `section-xl` 160px) through a new `space()` SCSS helper that fails the build on any other step. About 50 distinct spacing values snapped to the nearest step, ties rounding up (20px became 24px). `size()` now covers only content widths and fixed sizes (#7).
+- `Button` padding is now 16px on all four sides, and the gap between its label and icon is 16px (#7).
 - Line height, letter spacing and transition duration now come from tokens, and media queries use a `$breakpoint-mobile` SCSS variable instead of `800px`. Near-duplicate values were snapped to a scale of 7 line heights (from 10) and 7 letter spacings (from 12), with one duration (from 2). Line breaks are unchanged at 1280px, 375px and 320px (#7).
 
 ### Added

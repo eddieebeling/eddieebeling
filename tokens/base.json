@@ -39,6 +39,20 @@
     },
     "duration": {
       "base": { "value": "0.2s", "type": "duration" }
+    },
+    "space": {
+      "none": { "value": "0", "type": "dimension" },
+      "sm": { "value": "0.25rem", "type": "dimension" },
+      "md": { "value": "0.375rem", "type": "dimension" },
+      "default": { "value": "0.5rem", "type": "dimension" },
+      "lg": { "value": "0.75rem", "type": "dimension" },
+      "xl": { "value": "1rem", "type": "dimension" },
+      "xxl": { "value": "1.5rem", "type": "dimension" },
+      "jumbo": { "value": "2rem", "type": "dimension" },
+      "section-sm": { "value": "3rem", "type": "dimension" },
+      "section-md": { "value": "4rem", "type": "dimension" },
+      "section-lg": { "value": "6rem", "type": "dimension" },
+      "section-xl": { "value": "10rem", "type": "dimension" }
     }
   }
 }

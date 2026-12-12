@@ -83,6 +83,20 @@ const typeTokens = [
   "duration-base",
 ];
 
+const spaceTokens = [
+  "space-sm",
+  "space-md",
+  "space-default",
+  "space-lg",
+  "space-xl",
+  "space-xxl",
+  "space-jumbo",
+  "space-section-sm",
+  "space-section-md",
+  "space-section-lg",
+  "space-section-xl",
+];
+
 const tokenLabel = (name) => name.replaceAll("-", " ");
 
 const themeTokensTemplate = `
@@ -109,6 +123,17 @@ const themeTokensTemplate = `
             <code style="overflow-wrap: anywhere; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta);">{{ tokenVariable(name) }}</code>
             <span style="overflow-wrap: anywhere; color: var(--ee-theme-accent-emphasis); font-size: var(--ee-theme-font-size-meta);">{{ tokenValues[tokenVariable(name)] || 'Reading value…' }}</span>
           </span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: grid; gap: 1rem;">
+      <p class="section-label">Spacing scale</p>
+      <div style="display: grid; gap: .75rem;">
+        <div v-for="name in spaceTokens" :key="name" style="display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(6rem, 1fr) minmax(12rem, 2fr); gap: 1rem; align-items: center;">
+          <code style="overflow-wrap: anywhere; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta);">{{ tokenVariable(name) }}</code>
+          <span style="color: var(--ee-theme-accent-emphasis); font-size: var(--ee-theme-font-size-meta);">{{ tokenValues[tokenVariable(name)] || 'Reading value…' }}</span>
+          <span :style="{ display: 'block', width: 'var(' + tokenVariable(name) + ')', height: '.75rem', background: 'var(--ee-theme-accent)' }" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -159,6 +184,7 @@ export const Showcase = {
       return {
         tokenGroups,
         typeTokens,
+        spaceTokens,
         tokenValues,
         tokenVariable,
         tokenLabel,

@@ -39,7 +39,9 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 - Keep values that differ by theme in `tokens/dark.json` and `tokens/light.json`, and values shared by every theme (fonts, font sizes, line heights, letter spacing, durations) in `tokens/base.json`.
 - Use the line-height, letter-spacing and duration tokens instead of literal values, and the `$breakpoint-mobile` SCSS variable instead of writing `800px` in media queries.
 - Use semantic token names such as `primary`, `secondary`, `action`, `surface`, `border`, `accent`, and `text`; do not name tokens after literal colors.
-- Use the SCSS `size($value)` helper for padding, margin, gaps, and max-width values. One unit equals `0.5rem`, so `size(2)` equals `1rem`. It is defined in `assets/css/_functions.scss`; `main.scss` loads it, and component style blocks load it with `@use "~/assets/css/functions" as *;`.
+- Use the SCSS `space($step)` helper for padding, margin, and gaps. Its steps are the `space` tokens in `tokens/base.json`: `none` (0), `sm` (4px), `md` (6px), `default` (8px), `lg` (12px), `xl` (16px), `xxl` (24px), and `jumbo` (32px) for components, and `section-sm` (48px), `section-md` (64px), `section-lg` (96px), and `section-xl` (160px) for page layout. Any other step fails the build. Write a plain `0` for zero.
+- Use the SCSS `size($value)` helper for max-width values and fixed sizes. One unit equals `0.5rem`, so `size(2)` equals `1rem`.
+- Both helpers are defined in `assets/css/_functions.scss`; `main.scss` loads it, and component style blocks load it with `@use "~/assets/css/functions" as *;`.
 - Use `rem`-based font-size tokens. Avoid odd, arbitrary font-size values.
 - Keep the light and dark themes accessible and verify contrast when changing colors.
 - Preserve the responsive layout, especially the mobile hero, portrait, orbit decorations, forms, and technology grid.

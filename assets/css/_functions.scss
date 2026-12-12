@@ -1,8 +1,24 @@
+@use "sass:list";
+
 // Layouts switch to their single-column, mobile arrangement at or below this width.
 $breakpoint-mobile: 800px;
 
+// Converts units to rem (1 unit = 0.5rem). Use it for content widths and
+// fixed sizes; use space() for padding, margin and gaps.
 @function size($value) {
   @return $value * 0.5rem;
+}
+
+// Steps of the spacing scale in tokens/base.json, smallest first.
+$space-steps: (none, sm, md, default, lg, xl, xxl, jumbo, section-sm, section-md, section-lg, section-xl);
+
+// Returns a spacing token. Fails the build for a step that isn't on the
+// scale, so off-scale spacing can't creep back in.
+@function space($step) {
+  @if not list.index($space-steps, $step) {
+    @error "space(#{$step}) isn't on the spacing scale. Use one of: #{$space-steps}.";
+  }
+  @return var(--ee-theme-space-#{$step});
 }
 
 // Keyboard focus outline shared by every interactive element.

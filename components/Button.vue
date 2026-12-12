@@ -46,8 +46,8 @@ defineProps({
 .button {
   display: inline-flex;
   align-items: center;
-  gap: size(2.5);
-  padding: size(1.875) size(2.25) size(1.875) size(2.5);
+  gap: space(xl);
+  padding: space(xl);
   border: 0;
   font: inherit;
   font-size: var(--ee-theme-font-size-action);

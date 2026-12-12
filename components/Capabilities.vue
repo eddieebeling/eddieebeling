@@ -28,12 +28,12 @@ const paused = ref(false);
   border-top: 1px solid var(--ee-theme-border-subtle);
   border-bottom: 1px solid var(--ee-theme-border-subtle);
   background: var(--ee-theme-surface-strip);
-  padding: size(2.25) size(0);
+  padding: space(xl) 0;
 
   &__track { display: flex; width: max-content; animation: capabilities-scroll 36s linear infinite; }
   &:hover &__track, &--paused &__track { animation-play-state: paused; }
-  &__list { display: flex; margin: size(0); padding: size(0); list-style: none; }
-  &__item { display: flex; align-items: center; gap: size(3.5); padding-inline-end: size(3.5); color: var(--ee-theme-text-on-strip); font-size: var(--ee-theme-font-size-meta); letter-spacing: var(--ee-theme-letter-spacing-wider); text-transform: uppercase; white-space: nowrap; }
+  &__list { display: flex; margin: 0; padding: 0; list-style: none; }
+  &__item { display: flex; align-items: center; gap: space(jumbo); padding-inline-end: space(jumbo); color: var(--ee-theme-text-on-strip); font-size: var(--ee-theme-font-size-meta); letter-spacing: var(--ee-theme-letter-spacing-wider); text-transform: uppercase; white-space: nowrap; }
   &__marker { width: 5px; height: 5px; border-radius: 50%; background: var(--ee-theme-accent-emphasis); }
 
   &__controls {
@@ -42,7 +42,7 @@ const paused = ref(false);
     inset-inline-end: 0;
     display: flex;
     align-items: center;
-    padding-inline: size(2);
+    padding-inline: space(xl);
     background: var(--ee-theme-surface-strip);
   }
 
@@ -52,7 +52,7 @@ const paused = ref(false);
     justify-content: center;
     width: size(4);
     height: size(4);
-    padding: size(0);
+    padding: 0;
     border: 1px solid var(--ee-theme-text-on-strip);
     background: transparent;
     color: var(--ee-theme-text-on-strip);
@@ -71,10 +71,10 @@ const paused = ref(false);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    padding-inline: size(3);
+    padding-inline: space(xxl);
 
     &__track { width: auto; animation: none; }
-    &__list { flex-wrap: wrap; justify-content: center; row-gap: size(1.5); }
+    &__list { flex-wrap: wrap; justify-content: center; row-gap: space(lg); }
     &__list--clone, &__controls { display: none; }
     &__toggle { transition: none; }
   }
