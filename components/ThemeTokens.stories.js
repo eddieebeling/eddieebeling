@@ -2,6 +2,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import baseTheme from "../tokens/base.json";
 import darkTheme from "../tokens/dark.json";
 import lightTheme from "../tokens/light.json";
+import SectionLabel from "./SectionLabel.vue";
 
 const tokenVariable = (name) => `--ee-theme-${name}`;
 
@@ -102,7 +103,7 @@ const tokenLabel = (name) => name.replaceAll("-", " ");
 const themeTokensTemplate = `
   <div style="display: grid; gap: 3rem; padding: 3rem; min-height: 100vh; background: var(--ee-theme-surface-page); color: var(--ee-theme-text-primary);">
     <div style="max-width: 48rem;">
-      <p class="section-label">Theme tokens</p>
+      <SectionLabel as="p">Theme tokens</SectionLabel>
       <h1>Semantic design decisions.</h1>
       <p style="color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-body); line-height: 1.75;">
         Use the toolbar to compare the live values for every token across the Light and Dark themes.
@@ -110,7 +111,7 @@ const themeTokensTemplate = `
     </div>
 
     <section v-for="group in tokenGroups" :key="group.title" style="display: grid; gap: 1rem;">
-      <p class="section-label">{{ group.title }}</p>
+      <SectionLabel as="p">{{ group.title }}</SectionLabel>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem;">
         <div
           v-for="name in group.tokens"
@@ -128,7 +129,7 @@ const themeTokensTemplate = `
     </section>
 
     <section style="display: grid; gap: 1rem;">
-      <p class="section-label">Spacing scale</p>
+      <SectionLabel as="p">Spacing scale</SectionLabel>
       <div style="display: grid; gap: .75rem;">
         <div v-for="name in spaceTokens" :key="name" style="display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(6rem, 1fr) minmax(12rem, 2fr); gap: 1rem; align-items: center;">
           <code style="overflow-wrap: anywhere; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta);">{{ tokenVariable(name) }}</code>
@@ -139,7 +140,7 @@ const themeTokensTemplate = `
     </section>
 
     <section style="display: grid; gap: 1rem;">
-      <p class="section-label">Typography values</p>
+      <SectionLabel as="p">Typography values</SectionLabel>
       <div style="display: grid; gap: .75rem;">
         <div v-for="name in typeTokens" :key="name" style="display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(12rem, 2fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--ee-theme-border-subtle);">
           <code style="overflow-wrap: anywhere; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta);">{{ tokenVariable(name) }}</code>
@@ -159,6 +160,7 @@ export default {
 
 export const Showcase = {
   render: () => ({
+    components: { SectionLabel },
     setup() {
       const tokenValues = ref({});
       let observer;
