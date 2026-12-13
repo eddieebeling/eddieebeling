@@ -1,6 +1,9 @@
 [build]
   command = "npm run generate"
   publish = "dist"
+  # Skip production builds while Netlify credits are out; Deploy Previews
+  # still build. Remove this line when production deploys should resume.
+  ignore = '[ "$CONTEXT" = "production" ]'
 
 [build.environment]
   NODE_VERSION = "22"

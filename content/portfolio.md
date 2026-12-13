@@ -26,10 +26,9 @@ navigation:
     - id: contact
       label: "Contact"
   theme:
-    switchToLight: "Switch to light mode"
-    switchToDark: "Switch to dark mode"
-    light: "Light"
+    label: "Theme"
     dark: "Dark"
+    light: "Light"
 hero:
   eyebrow: "Senior software engineer · Scottsdale, AZ"
   heading:

@@ -16,10 +16,9 @@ const storyContent = {
       { id: "contact", label: "Contact" },
     ],
     theme: {
-      switchToLight: "Switch to light mode",
-      switchToDark: "Switch to dark mode",
-      light: "Light",
+      label: "Theme",
       dark: "Dark",
+      light: "Light",
     },
   },
   ui: {
@@ -52,20 +51,25 @@ export const ThemeToggle = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;
-    const toggle = canvas.getByRole("button", { name: "Switch to light mode" });
+    const labels = storyContent.navigation.theme;
+    const group = canvas.getByRole("group", { name: labels.label });
+    const dark = within(group).getByRole("button", { name: labels.dark });
+    const light = within(group).getByRole("button", { name: labels.light });
 
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect(dark).toHaveAttribute("aria-pressed", "true");
+    await expect(light).toHaveAttribute("aria-pressed", "false");
     await expect(root).not.toHaveAttribute("data-theme");
 
-    await userEvent.click(toggle);
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(toggle).toHaveAccessibleName("Switch to dark mode");
+    await userEvent.click(light);
+    await expect(light).toHaveAttribute("aria-pressed", "true");
+    await expect(dark).toHaveAttribute("aria-pressed", "false");
     await expect(root).toHaveAttribute("data-theme", "light");
     await expect(localStorage.getItem("ee-theme")).toBe("light");
 
     // Switch back so the saved theme doesn't leak into other stories.
-    await userEvent.click(toggle);
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(dark);
+    await expect(dark).toHaveAttribute("aria-pressed", "true");
+    await expect(light).toHaveAttribute("aria-pressed", "false");
     await expect(root).not.toHaveAttribute("data-theme");
     await expect(localStorage.getItem("ee-theme")).toBe("dark");
   },

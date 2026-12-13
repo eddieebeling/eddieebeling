@@ -69,3 +69,26 @@ export const PauseAndPlay = {
     await expect(getComputedStyle(track).animationPlayState).toBe("running");
   },
 };
+
+export const PauseAndPlayWithKeyboard = {
+  render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const track = canvasElement.querySelector(".capabilities__track");
+    const pause = canvas.getByRole("button", { name: "Pause capabilities" });
+
+    await userEvent.tab();
+    await expect(pause).toHaveFocus();
+    await expect(getComputedStyle(track).animationPlayState).toBe("running");
+
+    await userEvent.keyboard("{Enter}");
+    const play = canvas.getByRole("button", { name: "Play capabilities" });
+    await expect(play).toBe(pause);
+    await expect(play).toHaveFocus();
+    await expect(getComputedStyle(track).animationPlayState).toBe("paused");
+
+    await userEvent.keyboard(" ");
+    await expect(canvas.getByRole("button", { name: "Pause capabilities" })).toHaveFocus();
+    await expect(getComputedStyle(track).animationPlayState).toBe("running");
+  },
+};
