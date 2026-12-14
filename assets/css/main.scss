@@ -102,6 +102,20 @@ h2 span { color: var(--ee-theme-action); font-family: var(--ee-theme-font-displa
   &__content > p:not(.eyebrow) { margin-bottom: space(jumbo); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-body); }
 }
 
+.legal {
+  &__content { padding: space(section-md) 0 space(section-lg); }
+  &__content h1 { margin: space(xxl) 0 space(section-sm); }
+  &__body { max-width: size(85); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-body); line-height: var(--ee-theme-line-height-loose); }
+  &__body h2 { margin: space(section-sm) 0 space(xl); color: var(--ee-theme-text-primary); font-size: var(--ee-theme-font-size-emphasis); line-height: var(--ee-theme-line-height-snug); letter-spacing: var(--ee-theme-letter-spacing-none); font-weight: 700; }
+  &__body p, &__body ul { margin: 0 0 space(xl); }
+  &__body ul { padding-inline-start: space(xxl); }
+  &__body li { margin-bottom: space(default); }
+  &__body strong { color: var(--ee-theme-text-primary); }
+  &__body a { color: var(--ee-theme-action); text-decoration: underline; text-underline-offset: 0.2em; }
+  &__body a:focus-visible { @include focus-ring; }
+  &__body h2 a { color: inherit; text-decoration: none; }
+}
+
 @media (max-width: $breakpoint-mobile) {
   .shell { width: min(100% - 42px, 600px); }
   h1 { font-size: var(--ee-theme-font-size-display-mobile); }
