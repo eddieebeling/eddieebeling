@@ -6,5 +6,9 @@ export default defineContentConfig({
       type: "page",
       source: "portfolio.md",
     }),
+    heirtag: defineCollection({
+      type: "page",
+      source: "heirtag/*.md",
+    }),
   },
 });
