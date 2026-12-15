@@ -50,4 +50,4 @@ If this policy changes, the new version will be posted here with a new effective
 
 ## Contact
 
-Questions about privacy: [privacy@eddieebeling.com](mailto:privacy@eddieebeling.com)
+Questions about privacy: [web@eddieebeling.com](mailto:web@eddieebeling.com)
