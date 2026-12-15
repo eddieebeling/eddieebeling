@@ -9,6 +9,11 @@ export default defineNuxtConfig({
   },
   modules: ["@pinia/nuxt", "@nuxt/content", "@nuxtjs/storybook"],
   css: ["~/assets/css/main.scss"],
+  content: {
+    // Headings keep their ids, so #links still work, but aren't wrapped in
+    // links to themselves.
+    renderer: { anchorLinks: false },
+  },
   nitro: {
     prerender: {
       ignore: ["/__nuxt_content/content/sql_dump.txt"],
