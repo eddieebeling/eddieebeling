@@ -5,22 +5,24 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 ## Unreleased
 
 ### Added
-- `SectionHeading`: a section's numbered label, its `<h2>` and an `intro` paragraph or `aside` slot, in a `split` (two columns) or `spread` layout. The About, Technologies and Experience sections use it, and keep only their own overrides in `main.scss` (#42).
-- `ListRow`: a bordered row with meta, an `<h3>` title, an optional detail line and an end column (text or a slot), with an optional hover indent. `ExperienceItem` is now a `ListRow` with role-shaped props (#42).
+- The 2026-12-19 design system re-inspection: report, work order and updated GARAGE.md. 76/100, up from 63, with six green stations and no reds (#49).
 
 ### Changed
-- AGENTS.md and the `TechnologyGrid` and `ExperienceItem` usage notes point new sections and rows to `SectionHeading` and `ListRow` (#42).
-- CHANGELOG: the #41 entries moved under 2026-12-19 (#42).
+- CHANGELOG: the #42 entries moved under 2026-12-19 (#49).
 
 ## 2026-12-19
 
 ### Added
+- `SectionHeading`: a section's numbered label, its `<h2>` and an `intro` paragraph or `aside` slot, in a `split` (two columns) or `spread` layout. The About, Technologies and Experience sections use it, and keep only their own overrides in `main.scss` (#42).
+- `ListRow`: a bordered row with meta, an `<h3>` title, an optional detail line and an end column (text or a slot), with an optional hover indent. `ExperienceItem` is now a `ListRow` with role-shaped props (#42).
 - `TextLink` takes an `srContext`: text screen readers hear after the visible text, so links that share visible text (a "View project" link on every project) get distinct names (#40).
 - Netlify skips a production build when a merge changes only docs: top-level Markdown, `ds-inspection/` or `.github/`. `scripts/netlify-ignore.sh` builds whenever it can't tell, Markdown under `content/` always builds, and Deploy Previews always build, so the required check still reports (#36).
 - Storybook Docs pages (`@storybook/addon-docs`, with `autodocs` on every component story) and a usage description for each of the 14 components: what it's for, when to use it, what to use instead, and its accessibility contract (#36).
 - A pull request template with a checklist: CHANGELOG entry, both themes, a phone width, `play` tests, usage descriptions, copy in `content/portfolio.md`, and the local build and tests (#36).
 
 ### Changed
+- AGENTS.md and the `TechnologyGrid` and `ExperienceItem` usage notes point new sections and rows to `SectionHeading` and `ListRow` (#42).
+- CHANGELOG: the #41 entries moved under 2026-12-19 (#42).
 - CHANGELOG: the #40 entries moved under 2026-12-19 (#41).
 - AGENTS.md gains the rules the #9 agent test showed were missing: new page sections are components, don't copy another block's styles (generalise the existing component instead), how section numbers in the labels work, `srContext` for repeated link text, and plain `rem` for story-only wrappers (#40).
 - `TechnologyGrid`'s usage description names its alternatives instead of saying "use something else" (#40).
