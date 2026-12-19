@@ -4,22 +4,25 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 
 ## Unreleased
 
-### Added
-- `TextLink` takes an `srContext`: text screen readers hear after the visible text, so links that share visible text (a "View project" link on every project) get distinct names (#40).
+### Fixed
+- The site no longer publishes Nuxt Content's SQL dumps: `nitro.prerender.ignore` now skips everything under `/__nuxt_content/`, which covers the `heirtag` collection's dump as well as the `content` one (#41).
+- The published Storybook no longer includes `storybook/logs/`, the Vite config dumps (with build paths) that `@storybook-vue/nuxt` writes on every build. `scripts/clean-storybook-output.mjs` removes them after `storybook build` (#41).
 
 ### Changed
-- AGENTS.md gains the rules the #9 agent test showed were missing: new page sections are components, don't copy another block's styles (generalise the existing component instead), how section numbers in the labels work, `srContext` for repeated link text, and plain `rem` for story-only wrappers (#40).
-- `TechnologyGrid`'s usage description names its alternatives instead of saying "use something else" (#40).
-- CHANGELOG: the #36 entries moved under 2026-12-19 (#40).
+- CHANGELOG: the #40 entries moved under 2026-12-19 (#41).
 
 ## 2026-12-19
 
 ### Added
+- `TextLink` takes an `srContext`: text screen readers hear after the visible text, so links that share visible text (a "View project" link on every project) get distinct names (#40).
 - Netlify skips a production build when a merge changes only docs: top-level Markdown, `ds-inspection/` or `.github/`. `scripts/netlify-ignore.sh` builds whenever it can't tell, Markdown under `content/` always builds, and Deploy Previews always build, so the required check still reports (#36).
 - Storybook Docs pages (`@storybook/addon-docs`, with `autodocs` on every component story) and a usage description for each of the 14 components: what it's for, when to use it, what to use instead, and its accessibility contract (#36).
 - A pull request template with a checklist: CHANGELOG entry, both themes, a phone width, `play` tests, usage descriptions, copy in `content/portfolio.md`, and the local build and tests (#36).
 
 ### Changed
+- AGENTS.md gains the rules the #9 agent test showed were missing: new page sections are components, don't copy another block's styles (generalise the existing component instead), how section numbers in the labels work, `srContext` for repeated link text, and plain `rem` for story-only wrappers (#40).
+- `TechnologyGrid`'s usage description names its alternatives instead of saying "use something else" (#40).
+- CHANGELOG: the #36 entries moved under 2026-12-19 (#40).
 - README: the Theme tokens section covers `tokens/base.json` and `_tokens-base.scss`, the Netlify section covers the ignore command, and the Project structure matches the repo and links AGENTS.md for conventions (#36).
 - CHANGELOG: an entry for every merged pull request since #12, each citing its pull request number (#36).
 - The Hero Section story renders inside `<main>`, as on the page, so the orbits no longer overflow the story canvas (#36).

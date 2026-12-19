@@ -120,7 +120,7 @@ npm run generate
 
 The generate command builds the Style Dictionary tokens, runs `nuxt generate`, and copies the result to `dist`.
 
-Nuxt Content uses `better-sqlite3` during generation. The internal `.data/` cache and Nuxt Content SQL dump are generated artifacts and must not be committed or published. Storybook currently requires Node.js 22.22 or newer through its dependency tree.
+Nuxt Content uses `better-sqlite3` during generation. The internal `.data/` cache and Nuxt Content SQL dump are generated artifacts and must not be committed or published. `nitro.prerender.ignore` in `nuxt.config.js` keeps every collection's dump (`/__nuxt_content/...`) out of the output, which works because pages load content at build time through `server/api/`; don't query content from the browser without revisiting that. Likewise, `scripts/clean-storybook-output.mjs` removes the Vite config logs that `@storybook-vue/nuxt` writes to `dist/storybook/logs/`. Storybook currently requires Node.js 22.22 or newer through its dependency tree.
 
 Preview the generated site:
 
@@ -162,7 +162,7 @@ For changes to site code, styles, tokens, content, or build configuration:
 
 When you add or change interactive behavior in a component, add or update a `play` function in its story that asserts the behavior (for example the disabled `Button` and the Site Header theme toggle stories).
 
-For content changes, confirm the updated copy appears in the generated static HTML and that no `.data/` or internal Nuxt Content files are included in the public output.
+For content changes, confirm the updated copy appears in the generated static HTML and that no `.data/`, `__nuxt_content/` or `storybook/logs/` files are included in the public output.
 
 Every pull request adds its entries to `CHANGELOG.md` under `## Unreleased`, citing its own pull request number, not the issue number (open the pull request first to learn it). The next pull request that edits the CHANGELOG moves merged entries under their merge date (Arizona time).
 

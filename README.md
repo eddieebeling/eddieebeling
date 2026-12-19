@@ -109,7 +109,7 @@ assets/css/_functions.scss       space() and size() helpers, the mobile breakpoi
 tokens/                          Design token sources (base, dark and light)
 build.js                         Style Dictionary token generation
 .storybook/                      Storybook configuration, test runner and the portfolio copy helper
-scripts/                         Build scripts: copy the static output to dist, Netlify ignore command
+scripts/                         Build scripts: copy the static output to dist, clean the Storybook output, Netlify ignore command
 public/                          Portrait, favicon and other static files
 nuxt.config.js                   Nuxt configuration and site metadata
 netlify.toml                     Netlify build and hosting settings
