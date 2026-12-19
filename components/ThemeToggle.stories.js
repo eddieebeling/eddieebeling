@@ -8,6 +8,17 @@ export default {
   title: "Design System/Theme Toggle",
   component: ThemeToggle,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "The Dark/Light switch. It reads and writes the theme store (`stores/theme.js`), which sets `data-theme` on `<html>` and saves the choice to `localStorage` under `ee-theme`. Labels come from `navigation.theme` in the content.",
+          "",
+          "**Use it** once, in the site header. Don't build another theme control.",
+          "",
+          "**Accessibility:** a group named \"Theme\" with two buttons. Each button's name never changes and matches its visible text; `aria-pressed` marks the active theme. The \u263e and \u263c icons are `aria-hidden`.",
+        ].join("\n"),
+      },
+    },
     layout: "centered",
   },
   render: () => ({

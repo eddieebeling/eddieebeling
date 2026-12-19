@@ -1,4 +1,5 @@
 import "../assets/css/main.scss";
+import "./docs.scss";
 
 export const globalTypes = {
   theme: {
@@ -31,6 +32,12 @@ export const decorators = [
     };
   },
 ];
+
+// Every component gets a generated Docs page: its description
+// (parameters.docs.description.component in its story file), props table
+// and stories. Stories about a topic rather than one component opt out with
+// tags: ["!autodocs"].
+export const tags = ["autodocs"];
 
 export const parameters = {
   layout: "fullscreen",

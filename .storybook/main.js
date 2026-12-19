@@ -1,6 +1,6 @@
 export default {
   stories: ["../components/**/*.stories.js"],
-  addons: ["@storybook/addon-a11y"],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
   staticDirs: ["../public"],
   framework: {
     name: "@storybook-vue/nuxt",
@@ -8,7 +8,9 @@ export default {
   },
   features: {
     changeDetection: false,
-    experimentalDocgenServer: true,
+    // Off so `storybook build` writes each component's props table into the
+    // static Storybook; the docgen server only exists in development.
+    experimentalDocgenServer: false,
   },
   viteFinal: async (config) => {
     const nextConfig = { ...config };

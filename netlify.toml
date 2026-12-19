@@ -1,6 +1,8 @@
 [build]
   command = "npm run generate"
   publish = "dist"
+  # Skips production builds for docs-only changes; Deploy Previews always build.
+  ignore = "bash scripts/netlify-ignore.sh"
 
 [build.environment]
   NODE_VERSION = "22"

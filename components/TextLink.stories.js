@@ -9,6 +9,19 @@ export default {
   title: "Design System/Text Link",
   component: TextLink,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "A text link for secondary actions and links out. `variant` sets the look: `default` is the underlined call-to-action link, `plain` drops the underline and takes the surrounding color and size (the footer links), and `accent` is `plain` in the accent color (the contact section's social links).",
+          "",
+          "**Use it for** every text link that isn't the section's main action or the header navigation. If no variant fits, add one here rather than writing `<a>` markup in a component.",
+          "",
+          "**Use something else for** the main action in a section (`Button`) and the header navigation (`NavLink`).",
+          "",
+          "**Accessibility:** the slot text is the accessible name and the `icon` is `aria-hidden`. `external` opens a new tab with `rel=\"noreferrer\"` and adds the `ui.newTabLabel` text (\"(opens in new tab)\") for screen readers. That text comes from the content store, so a story that renders an external link calls `usePortfolioContent()`.",
+        ].join("\n"),
+      },
+    },
     layout: "centered",
   },
   argTypes: {

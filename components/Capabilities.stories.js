@@ -8,6 +8,19 @@ export default {
   title: "Patterns/Capabilities",
   component: Capabilities,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "The scrolling strip of capabilities under the hero. Its copy comes from `capabilities`, `capabilitiesLabel` and `capabilitiesControls` in the content.",
+          "",
+          "**Use it** once, between the hero and the About section.",
+          "",
+          "**Use something else for** a list people need to read at their own pace (`TechnologyGrid`).",
+          "",
+          "**Accessibility:** screen readers get one labeled list; the looping copy is `aria-hidden`. A pause/play button stops the motion (WCAG 2.2.2), and its `aria-label` switches between the pause and play wording. Hovering also pauses it. With reduced motion the animation stops, the button is hidden and the items wrap.",
+        ].join("\n"),
+      },
+    },
     layout: "fullscreen",
   },
 };

@@ -1,0 +1,18 @@
+// Storybook only: Docs pages render in the same document as the site's global
+// styles, so these keep the two apart.
+
+// Story previews on a Docs page show the active theme's page background and
+// text color; the Docs page itself is white.
+.docs-story {
+  background: var(--ee-theme-surface-page);
+  color: var(--ee-theme-text-primary);
+}
+
+// Docs headings wrap their text in a span, which the site's `h2 span` rule
+// would turn into the italic display style.
+.sbdocs h2 span,
+.sbdocs h3 span {
+  color: inherit;
+  font-family: inherit;
+  font-style: inherit;
+}

@@ -8,6 +8,19 @@ export default {
   title: "Design System/Button",
   component: Button,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "The site's call-to-action button. Renders a `<button>` (`type=\"button\"` by default), or an `<a>` when `href` is set.",
+          "",
+          "**Use it for** the one main action in a section: submitting the contact form, or jumping from the hero to Experience.",
+          "",
+          "**Use something else for** secondary links and links out (`TextLink`) and the header navigation (`NavLink`). Keep to one Button per section.",
+          "",
+          "**Accessibility:** the slot text is the accessible name; the `icon` is decorative and `aria-hidden`, so an icon-only Button needs an `aria-label`. `disabled` disables a `<button>`; on a link it sets `aria-disabled=\"true\"`, takes it out of the tab order and ignores clicks. Focus shows the shared focus ring.",
+        ].join("\n"),
+      },
+    },
     layout: "centered",
   },
   argTypes: {

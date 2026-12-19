@@ -5,6 +5,19 @@ export default {
   title: "Design System/Section Label",
   component: SectionLabel,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "The small uppercase label that names a page section, such as About or Technologies. `as` sets the element: `div` (default), `p` or `span`.",
+          "",
+          "**Use it** at the top of each page section, before the section's heading.",
+          "",
+          "**Use something else for** a lead-in directly above a heading (`Eyebrow`).",
+          "",
+          "**Accessibility:** it is styled text, not a heading. Each section still needs its own `<h2>`.",
+        ].join("\n"),
+      },
+    },
     layout: "centered",
   },
   argTypes: {

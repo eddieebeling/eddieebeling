@@ -102,7 +102,11 @@ Start Storybook through the Nuxt development server:
 npm run storybook
 ```
 
-Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files. When a story needs real site copy, import it from `.storybook/portfolio.js`, which reads the frontmatter of `content/portfolio.md`, instead of copying the text into the story. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
+Storybook is available at `http://localhost:6007/` during development. Its theme toolbar uses the same `assets/css/main.scss` and design tokens as the main site. Component stories live alongside components in `*.stories.js` files.
+
+Each component's story file opens with a usage description in `parameters.docs.description.component`: what the component is for, when to use it, what to use instead, and its accessibility contract. Read it before using or changing a component, and write one for every new component; Storybook shows it, with a generated props table and the stories, on the component's Docs page (autodocs is on for every story file through `tags` in `.storybook/preview.js`). Stories about a topic rather than one component, such as Typography and Theme Tokens, opt out with `tags: ["!autodocs"]`.
+
+When a story needs real site copy, import it from `.storybook/portfolio.js`, which reads the frontmatter of `content/portfolio.md`, instead of copying the text into the story. The production `npm run generate` command also builds Storybook into `dist/storybook` for deployment at `/storybook/`.
 
 Generate the static production site:
 
@@ -130,7 +134,7 @@ Each story's `play` function runs as an interaction test, and axe checks every s
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `master`: `npm ci`, `git diff --check`, `npm run generate`, then `npm run test-storybook:ci`. Its "Build and test" check and the Netlify deploy preview are both required by the "Protect master" ruleset, so changes reach `master` only through a pull request that passes them.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `master`: `npm ci`, `git diff --check`, `npm run generate`, then `npm run test-storybook:ci`. Its "Build and test" check and the Netlify deploy preview are both required by the "Protect master" ruleset, so changes reach `master` only through a pull request that passes them. New pull requests open with the checklist in `.github/pull_request_template.md`.
 
 ## Netlify
 
@@ -139,6 +143,7 @@ Netlify settings are defined in `netlify.toml`:
 - Build command: `npm run generate`
 - Publish directory: `dist`
 - Node.js version: 22
+- Ignore command: `scripts/netlify-ignore.sh` skips a production build when the commits since the last production build change only top-level Markdown files (such as README, CHANGELOG and AGENTS.md), `ds-inspection/` or `.github/`. Markdown under `content/` is site copy and always builds. Deploy Previews always build, so pull requests still report the required deploy preview check. Keep the script's list in step with what the site actually uses.
 
 Do not change the publish directory to `.output/public` unless the copy-to-dist workflow is intentionally removed and the deployment configuration is updated consistently.
 
@@ -154,6 +159,8 @@ For changes to site code, styles, tokens, content, or build configuration:
 When you add or change interactive behavior in a component, add or update a `play` function in its story that asserts the behavior (for example the disabled `Button` and the Site Header theme toggle stories).
 
 For content changes, confirm the updated copy appears in the generated static HTML and that no `.data/` or internal Nuxt Content files are included in the public output.
+
+Every pull request adds its entries to `CHANGELOG.md` under `## Unreleased`, citing its own pull request number, not the issue number (open the pull request first to learn it). The next pull request that edits the CHANGELOG moves merged entries under their merge date (Arizona time).
 
 For styling changes, check both dark and light themes and test narrow mobile widths when possible. Pay particular attention to horizontal overflow, long headings, form controls, orbit decorations, and navigation.
 
