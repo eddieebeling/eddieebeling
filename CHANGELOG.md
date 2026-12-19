@@ -4,12 +4,13 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 
 ## Unreleased
 
-### Fixed
-- The site no longer publishes Nuxt Content's SQL dumps: `nitro.prerender.ignore` now skips everything under `/__nuxt_content/`, which covers the `heirtag` collection's dump as well as the `content` one (#41).
-- The published Storybook no longer includes `storybook/logs/`, the Vite config dumps (with build paths) that `@storybook-vue/nuxt` writes on every build. `scripts/clean-storybook-output.mjs` removes them after `storybook build` (#41).
+### Added
+- `SectionHeading`: a section's numbered label, its `<h2>` and an `intro` paragraph or `aside` slot, in a `split` (two columns) or `spread` layout. The About, Technologies and Experience sections use it, and keep only their own overrides in `main.scss` (#42).
+- `ListRow`: a bordered row with meta, an `<h3>` title, an optional detail line and an end column (text or a slot), with an optional hover indent. `ExperienceItem` is now a `ListRow` with role-shaped props (#42).
 
 ### Changed
-- CHANGELOG: the #40 entries moved under 2026-12-19 (#41).
+- AGENTS.md and the `TechnologyGrid` and `ExperienceItem` usage notes point new sections and rows to `SectionHeading` and `ListRow` (#42).
+- CHANGELOG: the #41 entries moved under 2026-12-19 (#42).
 
 ## 2026-12-19
 
@@ -20,6 +21,7 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - A pull request template with a checklist: CHANGELOG entry, both themes, a phone width, `play` tests, usage descriptions, copy in `content/portfolio.md`, and the local build and tests (#36).
 
 ### Changed
+- CHANGELOG: the #40 entries moved under 2026-12-19 (#41).
 - AGENTS.md gains the rules the #9 agent test showed were missing: new page sections are components, don't copy another block's styles (generalise the existing component instead), how section numbers in the labels work, `srContext` for repeated link text, and plain `rem` for story-only wrappers (#40).
 - `TechnologyGrid`'s usage description names its alternatives instead of saying "use something else" (#40).
 - CHANGELOG: the #36 entries moved under 2026-12-19 (#40).
@@ -33,6 +35,8 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - The Typography story uses only token values and the real site copy, and a new Scale story lists every type token from `tokens/base.json` (#35).
 
 ### Fixed
+- The site no longer publishes Nuxt Content's SQL dumps: `nitro.prerender.ignore` now skips everything under `/__nuxt_content/`, which covers the `heirtag` collection's dump as well as the `content` one (#41).
+- The published Storybook no longer includes `storybook/logs/`, the Vite config dumps (with build paths) that `@storybook-vue/nuxt` writes on every build. `scripts/clean-storybook-output.mjs` removes them after `storybook build` (#41).
 - The Typography Scale story's section labels use `SectionLabel as="p"`; `h2` isn't one of its allowed elements (#36).
 - The hero orbits no longer make the page scroll sideways at desktop widths (1052px wide at 1024, 1304px at 1280). `<main>` clips horizontal overflow at the edge of the window (#35).
 

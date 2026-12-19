@@ -10,9 +10,11 @@ export default {
     docs: {
       description: {
         component: [
-          "One role in the Experience list: years, role, company and an optional detail line.",
+          "One role in the Experience list: years, role, company and an optional detail line. It is a `ListRow` with role-shaped props (`years`, `role`, `company`, `detail`) and the hover indent on.",
           "",
           "**Use it** inside the career list, one per role, in the order of `experience.roles` in the content.",
+          "",
+          "**Use something else for** rows that aren't roles: use `ListRow`, or wrap it in a new row component the way this one does.",
           "",
           "**Accessibility:** an `<article>` with the role as an `<h3>`, so it belongs under the section's `<h2>`.",
         ].join("\n"),
