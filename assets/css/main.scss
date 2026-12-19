@@ -7,6 +7,9 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ee-theme-surface-page); color: var(--ee-theme-text-primary); font-family: var(--ee-theme-font-body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
+// Decorations such as the hero orbits may bleed into the page gutters but never past the viewport.
+// `clip` (not `hidden`) avoids creating a scroll container, so anchors and vertical overflow are unaffected.
+main { overflow-x: clip; }
 
 .shell { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
 section[id]:not(#top) { scroll-margin-top: space(jumbo); }
