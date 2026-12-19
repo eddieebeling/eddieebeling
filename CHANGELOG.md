@@ -5,6 +5,16 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 ## Unreleased
 
 ### Added
+- `TextLink` takes an `srContext`: text screen readers hear after the visible text, so links that share visible text (a "View project" link on every project) get distinct names (#40).
+
+### Changed
+- AGENTS.md gains the rules the #9 agent test showed were missing: new page sections are components, don't copy another block's styles (generalise the existing component instead), how section numbers in the labels work, `srContext` for repeated link text, and plain `rem` for story-only wrappers (#40).
+- `TechnologyGrid`'s usage description names its alternatives instead of saying "use something else" (#40).
+- CHANGELOG: the #36 entries moved under 2026-12-19 (#40).
+
+## 2026-12-19
+
+### Added
 - Netlify skips a production build when a merge changes only docs: top-level Markdown, `ds-inspection/` or `.github/`. `scripts/netlify-ignore.sh` builds whenever it can't tell, Markdown under `content/` always builds, and Deploy Previews always build, so the required check still reports (#36).
 - Storybook Docs pages (`@storybook/addon-docs`, with `autodocs` on every component story) and a usage description for each of the 14 components: what it's for, when to use it, what to use instead, and its accessibility contract (#36).
 - A pull request template with a checklist: CHANGELOG entry, both themes, a phone width, `play` tests, usage descriptions, copy in `content/portfolio.md`, and the local build and tests (#36).
@@ -13,21 +23,15 @@ Notable changes to the eddieebeling.com site and its design system. Each merged 
 - README: the Theme tokens section covers `tokens/base.json` and `_tokens-base.scss`, the Netlify section covers the ignore command, and the Project structure matches the repo and links AGENTS.md for conventions (#36).
 - CHANGELOG: an entry for every merged pull request since #12, each citing its pull request number (#36).
 - The Hero Section story renders inside `<main>`, as on the page, so the orbits no longer overflow the story canvas (#36).
-
-### Fixed
-- The Typography Scale story's section labels use `SectionLabel as="p"`; `h2` isn't one of its allowed elements (#36).
-
-## 2026-12-19
-
-### Fixed
-- The hero orbits no longer make the page scroll sideways at desktop widths (1052px wide at 1024, 1304px at 1280). `<main>` clips horizontal overflow at the edge of the window (#35).
-
-### Changed
 - Layout widths, min-heights and grid columns, and the circles that hold text (the brand mark and the hero stamp), use `size()` instead of `px`, so they scale with the visitor's font size. Raw `px` is left only for borders, shadows and decorative geometry (#35).
 - Naming rules in AGENTS.md, applied once: `hero` is now `hero-section`, `contact` and `contact-form` are now `contact-section`, `TechnologyGrid`'s `label` prop is now `ariaLabel`, and story titles are singular (Button, Text Link, Nav Link), with Site Header under Patterns (#35).
 - `TextLink` has `plain` and `accent` variants, used by the footer links and the contact section's social links in place of hand-built markup (#35).
 - The Site Header, Capabilities and Text Link stories read their copy from `content/portfolio.md` (#35).
 - The Typography story uses only token values and the real site copy, and a new Scale story lists every type token from `tokens/base.json` (#35).
+
+### Fixed
+- The Typography Scale story's section labels use `SectionLabel as="p"`; `h2` isn't one of its allowed elements (#36).
+- The hero orbits no longer make the page scroll sideways at desktop widths (1052px wide at 1024, 1304px at 1280). `<main>` clips horizontal overflow at the edge of the window (#35).
 
 ## 2026-12-15
 

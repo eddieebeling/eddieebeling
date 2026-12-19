@@ -18,7 +18,7 @@ export default {
           "",
           "**Use something else for** the main action in a section (`Button`) and the header navigation (`NavLink`).",
           "",
-          "**Accessibility:** the slot text is the accessible name and the `icon` is `aria-hidden`. `external` opens a new tab with `rel=\"noreferrer\"` and adds the `ui.newTabLabel` text (\"(opens in new tab)\") for screen readers. That text comes from the content store, so a story that renders an external link calls `usePortfolioContent()`.",
+          "**Accessibility:** the slot text is the accessible name and the `icon` is `aria-hidden`. When several links share visible text, such as a \"View project\" link on every project, give each an `srContext` (for example the project's title): screen readers hear it after the visible text, so every link has its own name. Don't hand-write `sr-only` spans inside the link text. `external` opens a new tab with `rel=\"noreferrer\"` and adds the `ui.newTabLabel` text (\"(opens in new tab)\") for screen readers. That text comes from the content store, so a story that renders an external link calls `usePortfolioContent()`.",
         ].join("\n"),
       },
     },
@@ -29,6 +29,7 @@ export default {
     href: { control: "text" },
     icon: { control: "text" },
     external: { control: "boolean", description: "Opens in a new tab with rel=\"noreferrer\"" },
+    srContext: { control: "text", description: "Text only screen readers hear, after the visible text" },
     variant: { control: "inline-radio", options: ["default", "plain", "accent"], description: "plain and accent drop the underline and inherit the surrounding size" },
   },
   args: {
@@ -98,4 +99,21 @@ export const Accent = {
     variant: "accent",
   },
   render: External.render,
+};
+
+// Several links with the same visible text: each gets its own name from
+// srContext. The labels here are placeholders that only demonstrate the prop.
+export const WithScreenReaderContext = {
+  args: {
+    label: "View project",
+    href: "#",
+    icon: "",
+    srContext: "Project one",
+  },
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole("link");
+
+    await expect(link).toHaveTextContent(/^View project\s*Project one$/);
+    await expect(link).toHaveAccessibleName("View project Project one");
+  },
 };

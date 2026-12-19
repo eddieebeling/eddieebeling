@@ -12,7 +12,7 @@ export default {
           "",
           "**Use it for** a short set of items of equal weight.",
           "",
-          "**Use something else for** items with descriptions or links, or a list that should move (`Capabilities`).",
+          "**Use something else for** dated rows with a detail line (`ExperienceItem`) and a list that should move (`Capabilities`). There is no row component yet for items with a description or a link (#39): if you need one, generalise `ExperienceItem` rather than copying its styles.",
           "",
           "**Accessibility:** a `<ul>` named by `ariaLabel`. The numbers show order only.",
         ].join("\n"),
