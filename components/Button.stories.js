@@ -5,7 +5,7 @@ import SectionLabel from "./SectionLabel.vue";
 import TextLink from "./TextLink.vue";
 
 export default {
-  title: "Design System/Buttons",
+  title: "Design System/Button",
   component: Button,
   parameters: {
     layout: "centered",

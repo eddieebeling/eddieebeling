@@ -1,5 +1,5 @@
 <template>
-  <ul class="technology-grid" :aria-label="label">
+  <ul class="technology-grid" :aria-label="ariaLabel">
     <li v-for="(item, index) in items" :key="item" class="technology-grid__item"><small class="technology-grid__index">{{ String(index + 1).padStart(2, "0") }}</small>{{ item }}</li>
   </ul>
 </template>
@@ -10,7 +10,7 @@ defineProps({
     type: Array,
     required: true,
   },
-  label: {
+  ariaLabel: {
     type: String,
     required: true,
   },

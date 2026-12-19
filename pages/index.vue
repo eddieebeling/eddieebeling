@@ -15,7 +15,7 @@
       <section id="technologies" class="technologies shell">
         <SectionLabel>{{ content.sections.technologies.label }}</SectionLabel>
         <div class="technologies__heading"><h2>{{ content.technologies.heading.lead }} <span>{{ content.technologies.heading.emphasis }}</span> {{ content.technologies.heading.tail }}</h2><p>{{ content.technologies.description }}</p></div>
-        <TechnologyGrid :items="content.technologies.items" :label="content.technologies.ariaLabel" />
+        <TechnologyGrid :items="content.technologies.items" :aria-label="content.technologies.ariaLabel" />
       </section>
 
       <section id="experience" class="career shell">

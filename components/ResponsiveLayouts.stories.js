@@ -16,7 +16,7 @@ const responsiveTemplate = `
 
     <div class="shell">
       <SectionLabel as="p">Grid behavior</SectionLabel>
-      <TechnologyGrid :items="technologies.items" :label="technologies.ariaLabel" />
+      <TechnologyGrid :items="technologies.items" :aria-label="technologies.ariaLabel" />
     </div>
   </div>
 `;

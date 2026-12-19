@@ -57,7 +57,7 @@ const controlAttrs = computed(() => ({
   &__control:focus, &__control[aria-invalid="true"] { border-color: var(--ee-theme-action); box-shadow: 0 1px 0 var(--ee-theme-action); }
   &__control--select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ee-theme-accent-emphasis) 50%), linear-gradient(135deg, var(--ee-theme-accent-emphasis) 50%, transparent 50%); background-position: calc(100% - 8px) 13px, calc(100% - 3px) 13px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
   &__control--select option { background: var(--ee-theme-surface-raised); color: var(--ee-theme-text-primary); }
-  &__control--textarea { resize: vertical; min-height: 88px; }
+  &__control--textarea { resize: vertical; min-height: size(11); }
   &__error { color: var(--ee-theme-action); font-size: var(--ee-theme-font-size-label); line-height: var(--ee-theme-line-height-relaxed); }
 }
 </style>

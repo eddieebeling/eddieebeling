@@ -1,5 +1,5 @@
 <template>
-  <footer class="site-footer shell"><span>&copy; {{ content.footer.copyrightStartYear }}-{{ currentYear }} {{ content.footer.author }}</span><a class="site-footer__link" href="#top">{{ content.footer.backToTop }} {{ content.ui.upArrowIcon }}</a><a class="site-footer__link" :href="`mailto:${content.footer.email}`">{{ content.footer.email }}</a></footer>
+  <footer class="site-footer shell"><span>&copy; {{ content.footer.copyrightStartYear }}-{{ currentYear }} {{ content.footer.author }}</span><TextLink href="#top" :icon="content.ui.upArrowIcon" variant="plain">{{ content.footer.backToTop }}</TextLink><TextLink :href="`mailto:${content.footer.email}`" variant="plain">{{ content.footer.email }}</TextLink></footer>
 </template>
 
 <script setup>
@@ -22,10 +22,6 @@ const currentYear = new Date().getFullYear();
   font-size: var(--ee-theme-font-size-label);
   letter-spacing: var(--ee-theme-letter-spacing-wide);
   text-transform: uppercase;
-
-  &__link { transition: color var(--ee-theme-duration-base) ease, border-color var(--ee-theme-duration-base) ease; }
-  &__link:hover, &__link:focus-visible { color: var(--ee-theme-action); }
-  &__link:focus-visible { @include focus-ring; }
 
   @media (max-width: $breakpoint-mobile) {
     flex-wrap: wrap;

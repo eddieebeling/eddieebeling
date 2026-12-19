@@ -1,34 +1,9 @@
 import { expect, userEvent, within } from "storybook/test";
 import SiteHeader from "./SiteHeader.vue";
-import { useSiteContentStore } from "~/stores/siteContent";
-
-const storyContent = {
-  brand: {
-    name: "EDDIE EBELING",
-    mark: "EE",
-  },
-  navigation: {
-    ariaLabel: "Primary navigation",
-    links: [
-      { id: "about", label: "About" },
-      { id: "technologies", label: "Technologies" },
-      { id: "experience", label: "Experience" },
-      { id: "contact", label: "Contact" },
-    ],
-    theme: {
-      label: "Theme",
-      dark: "Dark",
-      light: "Light",
-    },
-  },
-  ui: {
-    lightThemeIcon: "☼",
-    darkThemeIcon: "☾",
-  },
-};
+import { portfolio, usePortfolioContent } from "../.storybook/portfolio";
 
 export default {
-  title: "Site Header",
+  title: "Patterns/Site Header",
   component: SiteHeader,
   parameters: {
     layout: "fullscreen",
@@ -38,8 +13,7 @@ export default {
 const render = () => ({
   components: { SiteHeader },
   setup() {
-    const siteContent = useSiteContentStore();
-    siteContent.setContent(storyContent);
+    usePortfolioContent();
   },
   template: "<SiteHeader />",
 });
@@ -51,7 +25,7 @@ export const ThemeToggle = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;
-    const labels = storyContent.navigation.theme;
+    const labels = portfolio.navigation.theme;
     const group = canvas.getByRole("group", { name: labels.label });
     const dark = within(group).getByRole("button", { name: labels.dark });
     const light = within(group).getByRole("button", { name: labels.light });
