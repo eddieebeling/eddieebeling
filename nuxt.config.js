@@ -16,7 +16,10 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      ignore: ["/__nuxt_content/content/sql_dump.txt"],
+      // Nuxt Content's per-collection SQL dumps are only for querying content
+      // in the browser. Every page loads its content at build time through
+      // server/api/, so no dump is published. A prefix covers every collection.
+      ignore: ["/__nuxt_content/"],
     },
   },
   app: {
