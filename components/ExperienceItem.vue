@@ -35,7 +35,7 @@ defineProps({
 
 .experience-item {
   display: grid;
-  grid-template-columns: minmax(min-content, 125px) 1fr minmax(min-content, 230px);
+  grid-template-columns: minmax(min-content, size(15.625)) 1fr minmax(min-content, size(28.75));
   gap: space(jumbo);
   align-items: start;
   padding: space(xxl) 0;
@@ -49,7 +49,7 @@ defineProps({
   &__detail { max-width: size(58.75); margin: 0; color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: var(--ee-theme-line-height-relaxed); }
 
   @media (max-width: $breakpoint-mobile) {
-    grid-template-columns: minmax(min-content, 82px) 1fr;
+    grid-template-columns: minmax(min-content, size(10.25)) 1fr;
     gap: space(xl);
 
     &:hover { padding-inline-start: 0; }

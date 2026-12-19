@@ -34,7 +34,7 @@ const form = computed(() => content.value.contact.form);
 .contact-section {
   position: relative;
   overflow: hidden;
-  min-height: 610px;
+  min-height: size(76.25);
   background: var(--ee-theme-surface-raised);
   padding: space(section-md) space(section-md) space(section-md);
   margin-bottom: space(section-lg);

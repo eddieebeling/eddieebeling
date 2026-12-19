@@ -11,12 +11,12 @@ a { color: inherit; text-decoration: none; }
 // `clip` (not `hidden`) avoids creating a scroll container, so anchors and vertical overflow are unaffected.
 main { overflow-x: clip; }
 
-.shell { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
+.shell { width: min(size(147.5), 100% - size(12)); margin: 0 auto; }
 section[id]:not(#top) { scroll-margin-top: space(jumbo); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .site-header {
-  min-height: 96px;
+  min-height: size(12);
   display: flex;
   align-items: center;
   gap: space(jumbo);
@@ -25,13 +25,13 @@ section[id]:not(#top) { scroll-margin-top: space(jumbo); }
   z-index: 3;
 
   &__wordmark { display: flex; align-items: center; gap: space(lg); font-size: var(--ee-theme-font-size-brand); letter-spacing: var(--ee-theme-letter-spacing-widest); font-weight: 700; }
-  &__mark { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--ee-theme-accent-emphasis); border-radius: 50%; color: var(--ee-theme-accent-emphasis); font-family: var(--ee-theme-font-display); font-size: var(--ee-theme-font-size-brand); letter-spacing: var(--ee-theme-letter-spacing-tightest); }
+  &__mark { display: grid; place-items: center; width: size(4); height: size(4); border: 1px solid var(--ee-theme-accent-emphasis); border-radius: 50%; color: var(--ee-theme-accent-emphasis); font-family: var(--ee-theme-font-display); font-size: var(--ee-theme-font-size-brand); letter-spacing: var(--ee-theme-letter-spacing-tightest); }
   &__links { display: flex; gap: space(jumbo); margin-inline-start: auto; }
   &__actions { display: flex; align-items: center; margin-inline-start: space(jumbo); }
   &__wordmark:focus-visible { @include focus-ring; }
 
   @media (max-width: $breakpoint-mobile) {
-    min-height: 76px;
+    min-height: size(9.5);
 
     &__links { display: none; }
     &__actions { margin-inline-start: auto; }
@@ -80,7 +80,7 @@ h2 span { color: var(--ee-theme-action); font-family: var(--ee-theme-font-displa
   &__heading { display: flex; align-items: end; justify-content: space-between; gap: space(section-sm); margin: space(section-sm) 0 space(section-md); }
   &__heading h2 { max-width: size(81.25); margin: 0; }
   &__heading h2 span { color: var(--ee-theme-accent-emphasis); }
-  &__meta { display: flex; flex-direction: column; gap: space(xl); min-width: 240px; padding-bottom: space(md); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: var(--ee-theme-line-height-relaxed); }
+  &__meta { display: flex; flex-direction: column; gap: space(xl); min-width: size(30); padding-bottom: space(md); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); line-height: var(--ee-theme-line-height-relaxed); }
   &__meta strong { color: var(--ee-theme-text-primary); font-size: var(--ee-theme-font-size-supporting); font-weight: 400; }
   &__list { border-top: 1px solid var(--ee-theme-border-subtle); }
   &__footer { display: flex; justify-content: space-between; align-items: center; gap: space(xxl); margin-top: space(xxl); color: var(--ee-theme-text-secondary); font-size: var(--ee-theme-font-size-meta); }
@@ -120,7 +120,7 @@ h2 span { color: var(--ee-theme-action); font-family: var(--ee-theme-font-displa
 }
 
 @media (max-width: $breakpoint-mobile) {
-  .shell { width: min(100% - 42px, 600px); }
+  .shell { width: min(100% - size(5.25), size(75)); }
   h1 { font-size: var(--ee-theme-font-size-display-mobile); }
 }
 
