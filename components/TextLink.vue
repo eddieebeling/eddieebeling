@@ -6,7 +6,7 @@
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noreferrer' : undefined"
   >
-    <slot /> <span v-if="icon" class="text-link__icon" aria-hidden="true">{{ icon }}</span><span v-if="external && newTabLabel" class="sr-only">{{ ` ${newTabLabel}` }}</span>
+    <slot /><span v-if="srContext" class="sr-only">{{ ` ${srContext}` }}</span> <span v-if="icon" class="text-link__icon" aria-hidden="true">{{ icon }}</span><span v-if="external && newTabLabel" class="sr-only">{{ ` ${newTabLabel}` }}</span>
   </a>
 </template>
 
@@ -29,6 +29,12 @@ defineProps({
   external: {
     type: Boolean,
     default: false,
+  },
+  // Text only screen readers hear, after the visible text. Use it to tell
+  // apart links that share visible text, such as several "View project" links.
+  srContext: {
+    type: String,
+    default: "",
   },
   // default: underlined call to action. plain: no underline, inherits the
   // surrounding color and size. accent: plain, in the accent color.
