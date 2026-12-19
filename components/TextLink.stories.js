@@ -1,9 +1,12 @@
 import { expect, within } from "storybook/test";
 import TextLink from "./TextLink.vue";
-import { useSiteContentStore } from "~/stores/siteContent";
+import { portfolio, usePortfolioContent } from "../.storybook/portfolio";
+
+const github = portfolio.contact.socialLinks.find((link) => link.label === "GitHub");
+const contactLink = portfolio.navigation.links.find((link) => link.id === "contact");
 
 export default {
-  title: "Design System/Text Links",
+  title: "Design System/Text Link",
   component: TextLink,
   parameters: {
     layout: "centered",
@@ -13,12 +16,14 @@ export default {
     href: { control: "text" },
     icon: { control: "text" },
     external: { control: "boolean", description: "Opens in a new tab with rel=\"noreferrer\"" },
+    variant: { control: "inline-radio", options: ["default", "plain", "accent"], description: "plain and accent drop the underline and inherit the surrounding size" },
   },
   args: {
-    label: "Get in touch",
-    href: "#contact",
-    icon: "↗",
+    label: portfolio.hero.actions.experience,
+    href: "#experience",
+    icon: portfolio.ui.downArrowIcon,
     external: false,
+    variant: "default",
   },
   render: (args) => ({
     components: { TextLink },
@@ -31,14 +36,14 @@ export const Default = {};
 
 export const External = {
   args: {
-    label: "View GitHub",
-    href: "https://github.com/eddieebeling",
+    label: portfolio.hero.actions.github,
+    href: github.href,
     external: true,
   },
   render: (args) => ({
     components: { TextLink },
     setup() {
-      useSiteContentStore().setContent({ ui: { newTabLabel: "(opens in new tab)" } });
+      usePortfolioContent();
       return { args };
     },
     template: `<TextLink v-bind="args">{{ args.label }}</TextLink>`,
@@ -47,14 +52,37 @@ export const External = {
     const link = within(canvasElement).getByRole("link");
 
     // The arrow is hidden; screen readers hear that the link opens a new tab.
-    await expect(link).toHaveAccessibleName("View GitHub (opens in new tab)");
+    await expect(link).toHaveAccessibleName(`${portfolio.hero.actions.github} ${portfolio.ui.newTabLabel}`);
     await expect(link).toHaveAttribute("target", "_blank");
   },
 };
 
 export const WithoutIcon = {
   args: {
-    label: "Read more",
+    label: contactLink.label,
+    href: `#${contactLink.id}`,
     icon: "",
   },
+};
+
+// As in the site footer: takes the color and size of the text around it.
+export const Plain = {
+  args: {
+    label: portfolio.footer.backToTop,
+    href: "#top",
+    icon: portfolio.ui.upArrowIcon,
+    variant: "plain",
+  },
+};
+
+// As in the contact section's social links.
+export const Accent = {
+  args: {
+    label: github.label,
+    href: github.href,
+    icon: portfolio.ui.externalLinkIcon,
+    external: true,
+    variant: "accent",
+  },
+  render: External.render,
 };

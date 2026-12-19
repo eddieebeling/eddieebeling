@@ -1,7 +1,7 @@
 import NavLink from "./NavLink.vue";
 
 export default {
-  title: "Design System/Nav Links",
+  title: "Design System/Nav Link",
   component: NavLink,
   parameters: {
     layout: "centered",

@@ -9,11 +9,11 @@ export default {
   },
   argTypes: {
     items: { control: "object" },
-    label: { control: "text" },
+    ariaLabel: { control: "text" },
   },
   args: {
     items: portfolio.technologies.items,
-    label: portfolio.technologies.ariaLabel,
+    ariaLabel: portfolio.technologies.ariaLabel,
   },
   render: (args) => ({
     components: { TechnologyGrid },

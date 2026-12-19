@@ -1,6 +1,7 @@
 <template>
   <a
     class="text-link"
+    :class="variant !== 'default' && `text-link--${variant}`"
     :href="href"
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noreferrer' : undefined"
@@ -29,6 +30,13 @@ defineProps({
     type: Boolean,
     default: false,
   },
+  // default: underlined call to action. plain: no underline, inherits the
+  // surrounding color and size. accent: plain, in the accent color.
+  variant: {
+    type: String,
+    default: "default",
+    validator: (value) => ["default", "plain", "accent"].includes(value),
+  },
 });
 </script>
 
@@ -45,5 +53,16 @@ defineProps({
   &:hover, &:focus-visible { color: var(--ee-theme-action); }
   &:focus-visible { @include focus-ring; }
   &__icon { margin-inline-start: space(default); font-size: var(--ee-theme-font-size-symbol); }
+
+  &--plain, &--accent {
+    border-bottom: 0;
+    padding-bottom: 0;
+    font-size: inherit;
+
+    .text-link__icon { margin-inline-start: 0; font-size: inherit; }
+  }
+
+  &--plain { color: inherit; }
+  &--accent { color: var(--ee-theme-accent-emphasis); }
 }
 </style>

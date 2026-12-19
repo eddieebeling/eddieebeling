@@ -1,19 +1,19 @@
 <template>
-  <section id="contact" class="contact shell">
-    <div class="contact__glow" /><SectionLabel>{{ content.sections.contact.label }}</SectionLabel>
-    <div class="contact__layout">
-      <div class="contact__content"><Eyebrow dot>{{ content.contact.eyebrow }}</Eyebrow><h2>{{ content.contact.heading.lead }}<br /><em>{{ content.contact.heading.emphasis }}</em></h2><p class="contact__copy">{{ content.contact.description }}</p></div>
-      <div class="contact__form-wrap">
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you" class="contact-form">
+  <section id="contact" class="contact-section shell">
+    <div class="contact-section__glow" /><SectionLabel>{{ content.sections.contact.label }}</SectionLabel>
+    <div class="contact-section__layout">
+      <div class="contact-section__content"><Eyebrow dot>{{ content.contact.eyebrow }}</Eyebrow><h2>{{ content.contact.heading.lead }}<br /><em>{{ content.contact.heading.emphasis }}</em></h2><p class="contact-section__copy">{{ content.contact.description }}</p></div>
+      <div class="contact-section__form-wrap">
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you" class="contact-section__form">
           <input type="hidden" name="form-name" value="contact" />
           <p class="sr-only"><label>{{ form.honeypotLabel }} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-          <div class="contact-form__grid"><FormField :label="form.name" type="text" name="name" autocomplete="name" :placeholder="form.namePlaceholder" required /><FormField :label="form.email" type="email" name="email" autocomplete="email" :placeholder="form.emailPlaceholder" required /></div>
+          <div class="contact-section__form-grid"><FormField :label="form.name" type="text" name="name" autocomplete="name" :placeholder="form.namePlaceholder" required /><FormField :label="form.email" type="email" name="email" autocomplete="email" :placeholder="form.emailPlaceholder" required /></div>
           <FormField :label="form.topic" as="select" name="project-type" value=""><option value="" disabled>{{ form.topicPlaceholder }}</option><option v-for="option in form.topicOptions" :key="option.value" :value="option.value">{{ option.label }}</option></FormField>
           <FormField :label="form.message" as="textarea" name="message" rows="4" :placeholder="form.messagePlaceholder" required />
-          <Button class="contact-form__submit" type="submit" :icon="content.ui.externalLinkIcon">{{ form.submit }}</Button>
-          <p class="contact-form__note">{{ form.note }}</p>
+          <Button class="contact-section__form-submit" type="submit" :icon="content.ui.externalLinkIcon">{{ form.submit }}</Button>
+          <p class="contact-section__form-note">{{ form.note }}</p>
         </form>
-        <div class="contact__aside"><span class="contact__aside-label">{{ content.contact.socialLabel }}</span><a v-for="link in content.contact.socialLinks" :key="link.label" class="contact__social-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }} <span aria-hidden="true">{{ content.ui.externalLinkIcon }}</span><span class="sr-only">{{ ` ${content.ui.newTabLabel}` }}</span></a></div>
+        <div class="contact-section__aside"><span class="contact-section__aside-label">{{ content.contact.socialLabel }}</span><TextLink v-for="link in content.contact.socialLinks" :key="link.label" :href="link.href" :icon="content.ui.externalLinkIcon" variant="accent" external>{{ link.label }}</TextLink></div>
       </div>
     </div>
   </section>
@@ -31,7 +31,7 @@ const form = computed(() => content.value.contact.form);
 <style lang="scss">
 @use "~/assets/css/functions" as *;
 
-.contact {
+.contact-section {
   position: relative;
   overflow: hidden;
   min-height: 610px;
@@ -51,9 +51,11 @@ const form = computed(() => content.value.contact.form);
   &__form-wrap { min-width: 0; }
   &__aside { display: flex; flex-wrap: wrap; align-items: center; gap: space(lg) space(xl); margin-top: space(jumbo); font-size: var(--ee-theme-font-size-meta); }
   &__aside-label { margin-inline-end: space(sm); color: var(--ee-theme-text-secondary); text-transform: uppercase; letter-spacing: var(--ee-theme-letter-spacing-widest); font-size: var(--ee-theme-font-size-label); }
-  &__social-link { color: var(--ee-theme-accent-emphasis); transition: color var(--ee-theme-duration-base) ease, border-color var(--ee-theme-duration-base) ease; }
-  &__social-link:hover, &__social-link:focus-visible { color: var(--ee-theme-action); }
-  &__social-link:focus-visible { @include focus-ring; }
+
+  &__form { display: flex; flex-direction: column; gap: space(xxl); }
+  &__form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: space(xl); }
+  &__form-submit { align-self: flex-start; }
+  &__form-note { margin: calc(-1 * space(default)) 0 0; color: var(--ee-theme-text-note); font-size: var(--ee-theme-font-size-label); line-height: var(--ee-theme-line-height-relaxed); }
 
   @media (max-width: $breakpoint-mobile) {
     padding: space(section-sm) space(jumbo) space(section-sm);
@@ -63,20 +65,7 @@ const form = computed(() => content.value.contact.form);
     &__layout { display: block; margin-top: space(section-md); }
     &__content { margin-bottom: space(section-sm); }
     &__aside { margin-top: space(jumbo); }
-  }
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: space(xxl);
-
-  &__grid { display: grid; grid-template-columns: 1fr 1fr; gap: space(xl); }
-  &__submit { align-self: flex-start; }
-  &__note { margin: calc(-1 * space(default)) 0 0; color: var(--ee-theme-text-note); font-size: var(--ee-theme-font-size-label); line-height: var(--ee-theme-line-height-relaxed); }
-
-  @media (max-width: $breakpoint-mobile) {
-    &__grid { grid-template-columns: 1fr; gap: space(xxl); }
+    &__form-grid { grid-template-columns: 1fr; gap: space(xxl); }
   }
 }
 </style>

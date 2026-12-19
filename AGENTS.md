@@ -31,11 +31,11 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 
 ## Styling conventions
 
-- Prefer BEM class names for component styles: use blocks such as `hero`, `contact`, and `site-header`, elements such as `hero__copy`, and modifiers such as `button--primary`.
+- Prefer BEM class names for component styles: use blocks such as `hero-section`, `contact-section`, and `site-header`, elements such as `hero-section__copy`, and modifiers such as `button--primary`. Follow the naming rules below.
 - Nest related block, element, modifier, and responsive selectors in SCSS when it improves organization. Keep genuinely shared layout utilities such as `shell` and `sr-only` generic in `main.scss`.
-- Build reusable UI elements as Vue components that keep their BEM styles in an unscoped `<style lang="scss">` block, for example `Button.vue` (`button`, `button--primary`, `button__icon`) and `TextLink.vue` (`text-link`, `text-link__icon`). Use these components instead of repeating their markup in pages or stories. Leave context-specific overrides, such as spacing for a link inside a section, with that section's styles in `main.scss`.
+- Build reusable UI elements as Vue components that keep their BEM styles in an unscoped `<style lang="scss">` block, for example `Button.vue` (`button`, `button--primary`, `button__icon`) and `TextLink.vue` (`text-link`, `text-link__icon`). Use these components instead of repeating their markup in pages or stories. Leave context-specific overrides, such as spacing for a link inside a section, with that section's styles: in the section's component, or in `main.scss` for sections that live in `pages/`. `TextLink` covers every text link: the default underlined link, `variant="plain"` (no underline, inherits the surrounding color and size, as in the footer) and `variant="accent"` (plain, in the accent color, as in the contact section's social links). Add a variant rather than hand-building link markup.
 - Component styles load only where the component is rendered, so stories must import and register components such as `Button` and `TextLink` rather than using raw class markup.
-- Use semantic CSS custom properties prefixed with `--ee-theme-`.
+- Use semantic CSS custom properties prefixed with `--ee-theme-`. Base tokens that are the same in every theme (`--ee-theme-space-*`, `--ee-theme-font-*` and so on) keep that prefix for now: dropping it would touch every style, so it is a separate decision, not part of the naming rules below.
 - Keep values that differ by theme in `tokens/dark.json` and `tokens/light.json`, and values shared by every theme (fonts, font sizes, line heights, letter spacing, durations) in `tokens/base.json`.
 - Use the line-height, letter-spacing and duration tokens instead of literal values, and the `$breakpoint-mobile` SCSS variable instead of writing `800px` in media queries.
 - Use semantic token names such as `primary`, `secondary`, `action`, `surface`, `border`, `accent`, and `text`; do not name tokens after literal colors.
@@ -47,6 +47,13 @@ When adding or changing editable copy, update `content/portfolio.md` rather than
 - Preserve the responsive layout, especially the mobile hero, portrait, orbit decorations, forms, and technology grid.
 - Avoid adding border radii to the portrait frame unless explicitly requested.
 - Prefer CSS layout, typography, existing assets, and CSS shapes over adding unnecessary imagery or dependencies.
+
+## Naming rules
+
+- **CSS blocks:** a component's BEM block is its file name in kebab case: `HeroSection.vue` → `hero-section`, `ContactSection.vue` → `contact-section`, `TextLink.vue` → `text-link`. Parts of a component are elements of that block, not separate blocks (the contact form is `contact-section__form`, not `contact-form`). Sections that live in `pages/` rather than in a component (`about`, `technologies`, `career`, `legal`) are named after the section.
+- **Story titles:** a component's story title is its singular name in title case under `Design System/` (reusable UI pieces) or `Patterns/` (page sections and larger compositions), for example `Design System/Text Link` and `Patterns/Site Header`. Stories that document a topic rather than one component, such as `Design System/Typography` and `Design System/Theme Tokens`, are named after the topic.
+- **Props:** one meaning per prop name. `label` is visible label text (as in `FormField`); a name that is only announced to assistive technology is `ariaLabel` (as in `TechnologyGrid`). Name a content key and the prop it feeds the same way.
+- **Story copy:** text the site shows comes from `.storybook/portfolio.js`; a story never writes its own version of it. Labels that exist only in Storybook, such as a docs story's section headings or a placeholder that demonstrates one state of a component, may be written in the story.
 
 ## Design tokens
 

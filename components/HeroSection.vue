@@ -1,17 +1,17 @@
 <template>
-  <section class="hero shell">
-    <div class="hero__copy">
+  <section class="hero-section shell">
+    <div class="hero-section__copy">
       <Eyebrow dot>{{ content.hero.eyebrow }}</Eyebrow>
       <h1>{{ content.hero.heading.lead }} <em>{{ content.hero.heading.emphasis }}</em></h1>
-      <p class="hero__intro">{{ content.hero.intro }}</p>
-      <div class="hero__actions"><Button href="#experience" :icon="content.ui.downArrowIcon">{{ content.hero.actions.experience }}</Button><TextLink :href="siteContent.socialLinks.github.href" :icon="content.ui.externalLinkIcon" external>{{ content.hero.actions.github }}</TextLink></div>
-      <div class="hero__note"><span class="hero__line" /><span>{{ content.hero.note.prefix }} <strong>{{ content.hero.note.company }}</strong> · {{ content.hero.note.location }}</span></div>
+      <p class="hero-section__intro">{{ content.hero.intro }}</p>
+      <div class="hero-section__actions"><Button href="#experience" :icon="content.ui.downArrowIcon">{{ content.hero.actions.experience }}</Button><TextLink :href="siteContent.socialLinks.github.href" :icon="content.ui.externalLinkIcon" external>{{ content.hero.actions.github }}</TextLink></div>
+      <div class="hero-section__note"><span class="hero-section__line" /><span>{{ content.hero.note.prefix }} <strong>{{ content.hero.note.company }}</strong> · {{ content.hero.note.location }}</span></div>
     </div>
-    <div class="hero__visual">
-      <div class="hero__orbit hero__orbit--one" /><div class="hero__orbit hero__orbit--two" />
-      <div class="hero__portrait-frame"><img src="/eddie-ebeling.jpg" :alt="content.hero.visual.imageAlt" class="hero__portrait" /></div>
-      <div class="hero__stamp"><span>{{ content.hero.visual.stampNumber }}</span><span>{{ content.hero.visual.stampWords[0] }}<br />{{ content.hero.visual.stampWords[1] }}<br />{{ content.hero.visual.stampWords[2] }}</span></div>
-      <div class="hero__caption">{{ content.hero.visual.caption[0] }}<br />{{ content.hero.visual.caption[1] }}</div>
+    <div class="hero-section__visual">
+      <div class="hero-section__orbit hero-section__orbit--one" /><div class="hero-section__orbit hero-section__orbit--two" />
+      <div class="hero-section__portrait-frame"><img src="/eddie-ebeling.jpg" :alt="content.hero.visual.imageAlt" class="hero-section__portrait" /></div>
+      <div class="hero-section__stamp"><span>{{ content.hero.visual.stampNumber }}</span><span>{{ content.hero.visual.stampWords[0] }}<br />{{ content.hero.visual.stampWords[1] }}<br />{{ content.hero.visual.stampWords[2] }}</span></div>
+      <div class="hero-section__caption">{{ content.hero.visual.caption[0] }}<br />{{ content.hero.visual.caption[1] }}</div>
     </div>
   </section>
 </template>
@@ -27,7 +27,7 @@ const content = computed(() => siteContent.data);
 <style lang="scss">
 @use "~/assets/css/functions" as *;
 
-.hero {
+.hero-section {
   min-height: 700px;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
