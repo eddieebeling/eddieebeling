@@ -23,6 +23,7 @@ const responsiveTemplate = `
 
 export default {
   title: "Patterns/Responsive Layouts",
+  tags: ["!autodocs"],
   parameters: {
     layout: "fullscreen",
   },

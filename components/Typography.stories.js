@@ -67,15 +67,15 @@ const scaleRows = (items, property) => `
 const typeScale = `
   <div :style="styles.page">
     <section :style="styles.stack('lg')">
-      <SectionLabel as="h2">Font sizes</SectionLabel>
+      <SectionLabel as="p">Font sizes</SectionLabel>
       ${scaleRows("fontSizes", "fontSize")}
     </section>
     <section :style="styles.stack('lg')">
-      <SectionLabel as="h2">Line heights</SectionLabel>
+      <SectionLabel as="p">Line heights</SectionLabel>
       ${scaleRows("lineHeights", "lineHeight")}
     </section>
     <section :style="styles.stack('lg')">
-      <SectionLabel as="h2">Letter spacing</SectionLabel>
+      <SectionLabel as="p">Letter spacing</SectionLabel>
       ${scaleRows("letterSpacings", "letterSpacing")}
     </section>
   </div>
@@ -89,6 +89,7 @@ const render = (template) => () => ({
 
 export default {
   title: "Design System/Typography",
+  tags: ["!autodocs"],
   parameters: {
     layout: "padded",
   },

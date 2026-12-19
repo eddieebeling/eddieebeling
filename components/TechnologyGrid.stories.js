@@ -5,6 +5,19 @@ export default {
   title: "Patterns/Technology Grid",
   component: TechnologyGrid,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "A numbered grid of technologies: four columns on desktop, two on phones. `items` is a list of strings and `ariaLabel` names the list.",
+          "",
+          "**Use it for** a short set of items of equal weight.",
+          "",
+          "**Use something else for** items with descriptions or links, or a list that should move (`Capabilities`).",
+          "",
+          "**Accessibility:** a `<ul>` named by `ariaLabel`. The numbers show order only.",
+        ].join("\n"),
+      },
+    },
     layout: "padded",
   },
   argTypes: {

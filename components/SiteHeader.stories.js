@@ -6,6 +6,17 @@ export default {
   title: "Patterns/Site Header",
   component: SiteHeader,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "The site banner: the wordmark, the primary navigation (`NavLink`) and the `ThemeToggle`. On the home page the links go to `#section`; on other pages, to `/#section`. Its layout styles live in `assets/css/main.scss`.",
+          "",
+          "**Use it** at the top of every page.",
+          "",
+          "**Accessibility:** a `<header>` (the banner landmark) around a `<nav>` named by `navigation.ariaLabel`. The wordmark link's name matches its visible text; the \"EE\" mark is `aria-hidden`.",
+        ].join("\n"),
+      },
+    },
     layout: "fullscreen",
   },
 };

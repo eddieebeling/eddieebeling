@@ -153,6 +153,7 @@ const themeTokensTemplate = `
 
 export default {
   title: "Design System/Theme Tokens",
+  tags: ["!autodocs"],
   parameters: {
     layout: "fullscreen",
   },

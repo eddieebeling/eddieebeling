@@ -8,6 +8,17 @@ export default {
   title: "Design System/Form Field",
   component: FormField,
   parameters: {
+    docs: {
+      description: {
+        component: [
+          "A labeled form control. `as` picks the control: `input` (default), `select` (pass the `<option>`s in the slot) or `textarea`. Other attributes, such as `name`, `type`, `placeholder`, `required`, `autocomplete` and `value`, go to the control, not the wrapper.",
+          "",
+          "**Use it for** every field in a form. Don't write bare `<input>`, `<select>` or `<textarea>` markup.",
+          "",
+          "**Accessibility:** the label is linked to the control by a generated `id`. `error` shows the message under the field and sets `aria-invalid` and `aria-describedby`. The underline meets 3:1 non-text contrast in both themes and thickens on focus.",
+        ].join("\n"),
+      },
+    },
     layout: "centered",
   },
   argTypes: {
